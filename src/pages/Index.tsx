@@ -1,11 +1,183 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import { useState, useMemo } from "react";
+import { Search, Filter, MapPin, Calendar, TrendingUp, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import PlayerCard from "@/components/PlayerCard";
+import StatsCard from "@/components/StatsCard";
+import { playerData } from "@/data/playerData";
 
 const Index = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedPosition, setSelectedPosition] = useState("all");
+  const [selectedLeague, setSelectedLeague] = useState("all");
+  const [ageRange, setAgeRange] = useState("all");
+
+  const filteredPlayers = useMemo(() => {
+    return playerData.filter(player => {
+      const matchesSearch = player.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                           player.club.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesPosition = selectedPosition === "all" || player.position === selectedPosition;
+      const matchesLeague = selectedLeague === "all" || player.league === selectedLeague;
+      const matchesAge = ageRange === "all" || 
+                        (ageRange === "young" && player.age <= 23) ||
+                        (ageRange === "prime" && player.age > 23 && player.age <= 28) ||
+                        (ageRange === "experienced" && player.age > 28);
+      
+      return matchesSearch && matchesPosition && matchesLeague && matchesAge;
+    });
+  }, [searchQuery, selectedPosition, selectedLeague, ageRange]);
+
+  const totalPlayers = playerData.length;
+  const averageRating = (playerData.reduce((sum, player) => sum + player.overallRating, 0) / totalPlayers).toFixed(1);
+  const topLeagues = [...new Set(playerData.map(p => p.league))].length;
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-green-600 rounded-full flex items-center justify-center">
+                <Star className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">ScoutPro</h1>
+                <p className="text-sm text-gray-500">Professional Soccer Scouting Platform</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                Pro Scout
+              </Badge>
+              <Button variant="outline">Sign In</Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Stats Overview */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <StatsCard
+            title="Total Players"
+            value={totalPlayers.toString()}
+            icon={<Star className="w-5 h-5" />}
+            trend="+12% this month"
+          />
+          <StatsCard
+            title="Average Rating"
+            value={averageRating}
+            icon={<TrendingUp className="w-5 h-5" />}
+            trend="Top tier talent"
+          />
+          <StatsCard
+            title="Leagues Covered"
+            value={topLeagues.toString()}
+            icon={<MapPin className="w-5 h-5" />}
+            trend="Global coverage"
+          />
+        </div>
+
+        {/* Search and Filters */}
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <Search className="w-5 h-5" />
+              <span>Player Search & Filters</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                  placeholder="Search players or clubs..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+              
+              <Select value={selectedPosition} onValueChange={setSelectedPosition}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Position" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Positions</SelectItem>
+                  <SelectItem value="GK">Goalkeeper</SelectItem>
+                  <SelectItem value="CB">Center Back</SelectItem>
+                  <SelectItem value="LB">Left Back</SelectItem>
+                  <SelectItem value="RB">Right Back</SelectItem>
+                  <SelectItem value="CDM">Defensive Mid</SelectItem>
+                  <SelectItem value="CM">Central Mid</SelectItem>
+                  <SelectItem value="CAM">Attacking Mid</SelectItem>
+                  <SelectItem value="LW">Left Wing</SelectItem>
+                  <SelectItem value="RW">Right Wing</SelectItem>
+                  <SelectItem value="ST">Striker</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <Select value={selectedLeague} onValueChange={setSelectedLeague}>
+                <SelectTrigger>
+                  <SelectValue placeholder="League" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Leagues</SelectItem>
+                  <SelectItem value="Premier League">Premier League</SelectItem>
+                  <SelectItem value="La Liga">La Liga</SelectItem>
+                  <SelectItem value="Bundesliga">Bundesliga</SelectItem>
+                  <SelectItem value="Serie A">Serie A</SelectItem>
+                  <SelectItem value="Ligue 1">Ligue 1</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <Select value={ageRange} onValueChange={setAgeRange}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Age Range" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Ages</SelectItem>
+                  <SelectItem value="young">Young (≤23)</SelectItem>
+                  <SelectItem value="prime">Prime (24-28)</SelectItem>
+                  <SelectItem value="experienced">Experienced (29+)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Results Header */}
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-gray-900">
+            Player Database ({filteredPlayers.length} players)
+          </h2>
+          <div className="flex items-center space-x-2">
+            <Filter className="w-4 h-4 text-gray-500" />
+            <span className="text-sm text-gray-500">Showing filtered results</span>
+          </div>
+        </div>
+
+        {/* Player Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredPlayers.map((player) => (
+            <PlayerCard key={player.id} player={player} />
+          ))}
+        </div>
+
+        {filteredPlayers.length === 0 && (
+          <div className="text-center py-12">
+            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-8 h-8 text-gray-400" />
+            </div>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No players found</h3>
+            <p className="text-gray-500">Try adjusting your search criteria or filters</p>
+          </div>
+        )}
       </div>
     </div>
   );
