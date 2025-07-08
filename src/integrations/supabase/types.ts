@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       Players: {
         Row: {
-          age: string | null
+          age: number | null
           created_at: string
           id: number
           name: string | null
@@ -25,7 +25,7 @@ export type Database = {
           team: string | null
         }
         Insert: {
-          age?: string | null
+          age?: number | null
           created_at?: string
           id?: number
           name?: string | null
@@ -34,7 +34,7 @@ export type Database = {
           team?: string | null
         }
         Update: {
-          age?: string | null
+          age?: number | null
           created_at?: string
           id?: number
           name?: string | null
