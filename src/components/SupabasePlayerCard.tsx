@@ -2,7 +2,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Calendar, Eye, Database } from "lucide-react";
+import { MapPin, Calendar, Eye, Database, TrendingUp } from "lucide-react";
 import { SupabasePlayer } from "@/hooks/useSupabasePlayers";
 
 interface SupabasePlayerCardProps {
@@ -28,10 +28,23 @@ const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
     return colors[position] || "bg-gray-100 text-gray-800";
   };
 
+  const getRatingColor = (rating: number | null) => {
+    if (!rating) return "text-gray-600 bg-gray-50";
+    if (rating >= 85) return "text-green-600 bg-green-50";
+    if (rating >= 75) return "text-blue-600 bg-blue-50";
+    if (rating >= 65) return "text-yellow-600 bg-yellow-50";
+    return "text-gray-600 bg-gray-50";
+  };
+
   const getInitials = (name: string | null) => {
     if (!name) return "??";
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   };
+
+  // Use club if available, otherwise fall back to team
+  const displayClub = player.club || player.team;
+  const displayGoals = player.goals || 0;
+  const displayAssists = player.assists || 0;
 
   return (
     <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white border-l-4 border-l-blue-500">
@@ -66,24 +79,60 @@ const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
                 </>
               )}
             </div>
-            {player.team && (
-              <div className="flex items-center space-x-2 text-sm text-gray-500">
-                <MapPin className="w-4 h-4" />
-                <span>{player.team}</span>
-              </div>
-            )}
+            <div className="flex items-center space-x-2 text-sm text-gray-500">
+              <MapPin className="w-4 h-4" />
+              <span>{displayClub || "No club"}</span>
+              {player.league && (
+                <>
+                  <span>•</span>
+                  <span>{player.league}</span>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Position */}
+        {/* Position and Rating */}
         <div className="flex items-center justify-between mb-4">
           <Badge className={getPositionColor(player.position)}>
             {player.position || "N/A"}
           </Badge>
-          <div className="text-xs text-gray-500">
-            Added: {new Date(player.created_at).toLocaleDateString()}
+          {player.overall_rating && (
+            <div className={`px-3 py-1 rounded-full font-bold text-lg ${getRatingColor(player.overall_rating)}`}>
+              {player.overall_rating}
+            </div>
+          )}
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          <div className="text-center">
+            <div className="text-lg font-bold text-gray-900">{displayGoals}</div>
+            <div className="text-xs text-gray-500">Goals</div>
+          </div>
+          <div className="text-center">
+            <div className="text-lg font-bold text-gray-900">{displayAssists}</div>
+            <div className="text-xs text-gray-500">Assists</div>
+          </div>
+          <div className="text-center">
+            <div className="text-lg font-bold text-green-600">{player.market_value || "N/A"}</div>
+            <div className="text-xs text-gray-500">Value</div>
           </div>
         </div>
+
+        {/* Strengths */}
+        {player.strengths && player.strengths.length > 0 && (
+          <div className="mb-4">
+            <div className="text-sm font-medium text-gray-700 mb-2">Key Strengths</div>
+            <div className="flex flex-wrap gap-1">
+              {player.strengths.slice(0, 3).map((strength, index) => (
+                <Badge key={index} variant="outline" className="text-xs">
+                  {strength}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Action Button */}
         <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white">

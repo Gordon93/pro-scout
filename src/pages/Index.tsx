@@ -1,4 +1,3 @@
-
 import { useState, useMemo } from "react";
 import { Search, Filter, MapPin, Calendar, TrendingUp, Star, Database, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -41,16 +40,18 @@ const Index = () => {
     
     return supabasePlayers.filter(player => {
       const matchesSearch = (player.name?.toLowerCase().includes(searchQuery.toLowerCase()) || false) ||
-                           (player.team?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
+                           (player.team?.toLowerCase().includes(searchQuery.toLowerCase()) || false) ||
+                           (player.club?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
       const matchesPosition = selectedPosition === "all" || player.position === selectedPosition;
+      const matchesLeague = selectedLeague === "all" || player.league === selectedLeague;
       const matchesAge = ageRange === "all" || 
                         (ageRange === "young" && player.age && player.age <= 23) ||
                         (ageRange === "prime" && player.age && player.age > 23 && player.age <= 28) ||
                         (ageRange === "experienced" && player.age && player.age > 28);
       
-      return matchesSearch && matchesPosition && matchesAge;
+      return matchesSearch && matchesPosition && matchesLeague && matchesAge;
     });
-  }, [supabasePlayers, searchQuery, selectedPosition, ageRange]);
+  }, [supabasePlayers, searchQuery, selectedPosition, selectedLeague, ageRange]);
 
   const totalPlayers = playerData.length + (supabasePlayers?.length || 0);
   const averageRating = (playerData.reduce((sum, player) => sum + player.overallRating, 0) / playerData.length).toFixed(1);

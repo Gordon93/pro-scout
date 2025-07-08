@@ -9,6 +9,14 @@ export interface SupabasePlayer {
   position: string | null;
   team: string | null;
   nationality: string | null;
+  club: string | null;
+  league: string | null;
+  overall_rating: number | null;
+  market_value: string | null;
+  goals: number | null;
+  assists: number | null;
+  image: string | null;
+  strengths: string[] | null;
   created_at: string;
 }
 
