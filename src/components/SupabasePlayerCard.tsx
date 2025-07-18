@@ -1,4 +1,3 @@
-
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,7 +11,7 @@ interface SupabasePlayerCardProps {
 const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
   const getPositionColor = (position: string | null) => {
     if (!position) return "bg-gray-100 text-gray-800";
-    
+
     const colors: { [key: string]: string } = {
       GK: "bg-yellow-100 text-yellow-800",
       CB: "bg-red-100 text-red-800",
@@ -38,7 +37,11 @@ const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
 
   const getInitials = (name: string | null) => {
     if (!name) return "??";
-    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase();
   };
 
   // Use club if available, otherwise fall back to team
@@ -51,13 +54,14 @@ const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
       <CardContent className="p-6">
         {/* Header with Database Icon */}
         <div className="flex items-center justify-between mb-4">
-          <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+          <Badge
+            variant="outline"
+            className="bg-blue-50 text-blue-700 border-blue-200"
+          >
             <Database className="w-3 h-3 mr-1" />
             Database
           </Badge>
-          <div className="text-xs text-gray-500">
-            ID: {player.id}
-          </div>
+          <div className="text-xs text-gray-500">ID: {player.id}</div>
         </div>
 
         {/* Player Image and Basic Info */}
@@ -92,13 +96,27 @@ const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
           </div>
         </div>
 
-        {/* Position and Rating */}
+        {/* Position, Market Value, and Rating */}
         <div className="flex items-center justify-between mb-4">
-          <Badge className={getPositionColor(player.position)}>
-            {player.position || "N/A"}
-          </Badge>
+          <div className="flex items-center space-x-2">
+            <Badge className={getPositionColor(player.position)}>
+              {player.position || "N/A"}
+            </Badge>
+            {player.market_value && (
+              <Badge
+                variant="outline"
+                className="bg-green-50 text-green-700 border-green-200"
+              >
+                {player.market_value}
+              </Badge>
+            )}
+          </div>
           {player.overall_rating && (
-            <div className={`px-3 py-1 rounded-full font-bold text-lg ${getRatingColor(player.overall_rating)}`}>
+            <div
+              className={`px-3 py-1 rounded-full font-bold text-lg ${getRatingColor(
+                player.overall_rating
+              )}`}
+            >
               {player.overall_rating}
             </div>
           )}
@@ -107,23 +125,31 @@ const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div className="text-center">
-            <div className="text-lg font-bold text-gray-900">{displayGoals}</div>
+            <div className="text-lg font-bold text-gray-900">
+              {displayGoals}
+            </div>
             <div className="text-xs text-gray-500">Goals</div>
           </div>
           <div className="text-center">
-            <div className="text-lg font-bold text-gray-900">{displayAssists}</div>
+            <div className="text-lg font-bold text-gray-900">
+              {displayAssists}
+            </div>
             <div className="text-xs text-gray-500">Assists</div>
           </div>
           <div className="text-center">
-            <div className="text-lg font-bold text-green-600">{player.market_value || "N/A"}</div>
-            <div className="text-xs text-gray-500">Value</div>
+            <div className="text-lg font-bold text-green-600">
+              {player.market_value || "N/A"}
+            </div>
+            <div className="text-xs text-gray-500">Market Value</div>
           </div>
         </div>
 
         {/* Strengths */}
         {player.strengths && player.strengths.length > 0 && (
           <div className="mb-4">
-            <div className="text-sm font-medium text-gray-700 mb-2">Key Strengths</div>
+            <div className="text-sm font-medium text-gray-700 mb-2">
+              Key Strengths
+            </div>
             <div className="flex flex-wrap gap-1">
               {player.strengths.slice(0, 3).map((strength, index) => (
                 <Badge key={index} variant="outline" className="text-xs">
