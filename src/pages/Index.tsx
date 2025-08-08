@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Search,
   Filter,
@@ -8,6 +9,7 @@ import {
   Star,
   Database,
   Users,
+  Shield,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +30,7 @@ import { playerData } from "@/data/playerData";
 import { useSupabasePlayers } from "@/hooks/useSupabasePlayers";
 
 const Index = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPosition, setSelectedPosition] = useState("all");
   const [selectedLeague, setSelectedLeague] = useState("all");
@@ -146,10 +149,20 @@ const Index = () => {
               </div>
             </div>
             <div className="flex items-center space-x-4">
+              <Button
+                onClick={() => navigate("/admin")}
+                variant="outline"
+                className="border-red-200 text-red-700 hover:bg-red-50"
+              >
+                <Shield className="w-4 h-4 mr-2" />
+                Admin
+              </Button>
               <Badge variant="secondary" className="bg-blue-100 text-blue-800">
                 Pro Scout
               </Badge>
-              <Button variant="outline">Sign In</Button>
+              <Button variant="outline" onClick={() => navigate("/signin")}>
+                Sign In
+              </Button>
             </div>
           </div>
         </div>

@@ -16,31 +16,34 @@ export type Database = {
     Tables: {
       Players: {
         Row: {
-          age: number | null
-          created_at: string
           id: number
+          created_at: string
           name: string | null
+          team: string | null
           nationality: string | null
           position: string | null
-          team: string | null
+          age: number | null
+          market_value: string | null
         }
         Insert: {
-          age?: number | null
-          created_at?: string
           id?: number
+          created_at?: string
           name?: string | null
+          team?: string | null
           nationality?: string | null
           position?: string | null
-          team?: string | null
+          age?: number | null
+          market_value?: string | null
         }
         Update: {
-          age?: number | null
-          created_at?: string
           id?: number
+          created_at?: string
           name?: string | null
+          team?: string | null
           nationality?: string | null
           position?: string | null
-          team?: string | null
+          age?: number | null
+          market_value?: string | null
         }
         Relationships: []
       }
