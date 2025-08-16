@@ -1,8 +1,7 @@
-
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Calendar, TrendingUp, Eye } from "lucide-react";
+import { MapPin, Calendar, TrendingUp, Eye, Heart } from "lucide-react";
 
 interface Player {
   id: number;
@@ -22,9 +21,17 @@ interface Player {
 
 interface PlayerCardProps {
   player: Player;
+  isInWatchlist?: boolean;
+  onToggleWatchlist?: () => void;
+  onViewProfile?: () => void;
 }
 
-const PlayerCard = ({ player }: PlayerCardProps) => {
+const PlayerCard = ({
+  player,
+  isInWatchlist = false,
+  onToggleWatchlist,
+  onViewProfile,
+}: PlayerCardProps) => {
   const getPositionColor = (position: string) => {
     const colors: { [key: string]: string } = {
       GK: "bg-yellow-100 text-yellow-800",
@@ -54,7 +61,10 @@ const PlayerCard = ({ player }: PlayerCardProps) => {
         {/* Player Image and Basic Info */}
         <div className="flex items-start space-x-4 mb-4">
           <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-green-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
-            {player.name.split(' ').map(n => n[0]).join('')}
+            {player.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("")}
           </div>
           <div className="flex-1">
             <h3 className="font-bold text-lg text-gray-900 group-hover:text-blue-600 transition-colors">
@@ -80,7 +90,11 @@ const PlayerCard = ({ player }: PlayerCardProps) => {
           <Badge className={getPositionColor(player.position)}>
             {player.position}
           </Badge>
-          <div className={`px-3 py-1 rounded-full font-bold text-lg ${getRatingColor(player.overallRating)}`}>
+          <div
+            className={`px-3 py-1 rounded-full font-bold text-lg ${getRatingColor(
+              player.overallRating
+            )}`}
+          >
             {player.overallRating}
           </div>
         </div>
@@ -88,22 +102,30 @@ const PlayerCard = ({ player }: PlayerCardProps) => {
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div className="text-center">
-            <div className="text-lg font-bold text-gray-900">{player.goals}</div>
+            <div className="text-lg font-bold text-gray-900">
+              {player.goals}
+            </div>
             <div className="text-xs text-gray-500">Goals</div>
           </div>
           <div className="text-center">
-            <div className="text-lg font-bold text-gray-900">{player.assists}</div>
+            <div className="text-lg font-bold text-gray-900">
+              {player.assists}
+            </div>
             <div className="text-xs text-gray-500">Assists</div>
           </div>
           <div className="text-center">
-            <div className="text-lg font-bold text-green-600">{player.marketValue}</div>
+            <div className="text-lg font-bold text-green-600">
+              {player.marketValue}
+            </div>
             <div className="text-xs text-gray-500">Value</div>
           </div>
         </div>
 
         {/* Strengths */}
         <div className="mb-4">
-          <div className="text-sm font-medium text-gray-700 mb-2">Key Strengths</div>
+          <div className="text-sm font-medium text-gray-700 mb-2">
+            Key Strengths
+          </div>
           <div className="flex flex-wrap gap-1">
             {player.strengths.slice(0, 3).map((strength, index) => (
               <Badge key={index} variant="outline" className="text-xs">
@@ -113,11 +135,32 @@ const PlayerCard = ({ player }: PlayerCardProps) => {
           </div>
         </div>
 
-        {/* Action Button */}
-        <Button className="w-full bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white">
-          <Eye className="w-4 h-4 mr-2" />
-          View Full Profile
-        </Button>
+        {/* Action Buttons */}
+        <div className="flex space-x-2">
+          <Button
+            className="flex-1 bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white"
+            onClick={onViewProfile}
+          >
+            <Eye className="w-4 h-4 mr-2" />
+            View Profile
+          </Button>
+          {onToggleWatchlist && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onToggleWatchlist}
+              className={`${
+                isInWatchlist
+                  ? "border-red-200 text-red-700 hover:bg-red-50"
+                  : "border-pink-200 text-pink-700 hover:bg-pink-50"
+              }`}
+            >
+              <Heart
+                className={`w-4 h-4 ${isInWatchlist ? "fill-current" : ""}`}
+              />
+            </Button>
+          )}
+        </div>
       </CardContent>
     </Card>
   );

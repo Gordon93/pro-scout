@@ -1,14 +1,29 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Calendar, Eye, Database, TrendingUp } from "lucide-react";
+import {
+  MapPin,
+  Calendar,
+  Eye,
+  Database,
+  TrendingUp,
+  Heart,
+} from "lucide-react";
 import { SupabasePlayer } from "@/hooks/useSupabasePlayers";
 
 interface SupabasePlayerCardProps {
   player: SupabasePlayer;
+  isInWatchlist?: boolean;
+  onToggleWatchlist?: () => void;
+  onViewProfile?: () => void;
 }
 
-const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
+const SupabasePlayerCard = ({
+  player,
+  isInWatchlist = false,
+  onToggleWatchlist,
+  onViewProfile,
+}: SupabasePlayerCardProps) => {
   const getPositionColor = (position: string | null) => {
     if (!position) return "bg-gray-100 text-gray-800";
 
@@ -160,11 +175,32 @@ const SupabasePlayerCard = ({ player }: SupabasePlayerCardProps) => {
           </div>
         )}
 
-        {/* Action Button */}
-        <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white">
-          <Eye className="w-4 h-4 mr-2" />
-          View Profile
-        </Button>
+        {/* Action Buttons */}
+        <div className="flex space-x-2">
+          <Button
+            className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+            onClick={onViewProfile}
+          >
+            <Eye className="w-4 h-4 mr-2" />
+            View Profile
+          </Button>
+          {onToggleWatchlist && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onToggleWatchlist}
+              className={`${
+                isInWatchlist
+                  ? "border-red-200 text-red-700 hover:bg-red-50"
+                  : "border-pink-200 text-pink-700 hover:bg-pink-50"
+              }`}
+            >
+              <Heart
+                className={`w-4 h-4 ${isInWatchlist ? "fill-current" : ""}`}
+              />
+            </Button>
+          )}
+        </div>
       </CardContent>
     </Card>
   );

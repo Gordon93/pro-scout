@@ -24,6 +24,7 @@ export type Database = {
           position: string | null
           age: number | null
           market_value: string | null
+          video_url: string | null
         }
         Insert: {
           id?: number
@@ -34,6 +35,7 @@ export type Database = {
           position?: string | null
           age?: number | null
           market_value?: string | null
+          video_url?: string | null
         }
         Update: {
           id?: number
@@ -44,8 +46,38 @@ export type Database = {
           position?: string | null
           age?: number | null
           market_value?: string | null
+          video_url?: string | null
         }
         Relationships: []
+      }
+      watchlist: {
+        Row: {
+          id: number
+          user_id: string
+          player_id: number
+          created_at: string
+        }
+        Insert: {
+          id?: number
+          user_id: string
+          player_id: number
+          created_at?: string
+        }
+        Update: {
+          id?: number
+          user_id?: string
+          player_id?: number
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "watchlist_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "Players"
+            referencedColumns: ["id"]
+          }
+        ]
       }
     }
     Views: {

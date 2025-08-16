@@ -27,7 +27,7 @@ const SignIn = () => {
       if (error) throw error;
 
       toast.success("Signed in successfully");
-      navigate("/admin");
+      navigate("/user");
     } catch (err: any) {
       toast.error(err.message || "Failed to sign in");
     } finally {

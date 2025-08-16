@@ -10,6 +10,8 @@ import {
   Database,
   Users,
   Shield,
+  Heart,
+  Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +30,8 @@ import SupabasePlayerCard from "@/components/SupabasePlayerCard";
 import StatsCard from "@/components/StatsCard";
 import { playerData } from "@/data/playerData";
 import { useSupabasePlayers } from "@/hooks/useSupabasePlayers";
+import { useLocalWatchlist } from "@/hooks/useLocalWatchlist";
+import PlayerProfileModal from "@/components/PlayerProfileModal";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -38,6 +42,26 @@ const Index = () => {
   const [marketValueRange, setMarketValueRange] = useState("all");
 
   const { data: supabasePlayers, isLoading, error } = useSupabasePlayers();
+  const {
+    watchlist,
+    addToWatchlist,
+    removeFromWatchlist,
+    isInWatchlist,
+    clearWatchlist,
+  } = useLocalWatchlist();
+  const [activeTab, setActiveTab] = useState("all");
+  const [selectedPlayer, setSelectedPlayer] = useState<any>(null);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+
+  const handleViewProfile = (player: any) => {
+    setSelectedPlayer(player);
+    setIsProfileModalOpen(true);
+  };
+
+  const handleCloseProfile = () => {
+    setIsProfileModalOpen(false);
+    setSelectedPlayer(null);
+  };
 
   const filteredMockPlayers = useMemo(() => {
     return playerData.filter((player) => {
@@ -149,17 +173,6 @@ const Index = () => {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <Button
-                onClick={() => navigate("/admin")}
-                variant="outline"
-                className="border-red-200 text-red-700 hover:bg-red-50"
-              >
-                <Shield className="w-4 h-4 mr-2" />
-                Admin
-              </Button>
-              <Badge variant="secondary" className="bg-blue-100 text-blue-800">
-                Pro Scout
-              </Badge>
               <Button variant="outline" onClick={() => navigate("/signin")}>
                 Sign In
               </Button>
@@ -170,7 +183,7 @@ const Index = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <StatsCard
             title="Total Players"
             value={totalPlayers.toString()}
@@ -188,6 +201,12 @@ const Index = () => {
             value={topLeagues.toString()}
             icon={<MapPin className="w-5 h-5" />}
             trend="Global coverage"
+          />
+          <StatsCard
+            title="My Watchlist"
+            value={watchlist.length.toString()}
+            icon={<Heart className="w-5 h-5" />}
+            trend="Track your favorites"
           />
         </div>
 
@@ -279,11 +298,21 @@ const Index = () => {
         </Card>
 
         {/* Tabbed Player Views */}
-        <Tabs defaultValue="mock" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-6">
-            <TabsTrigger value="mock" className="flex items-center space-x-2">
+        <Tabs defaultValue="all" className="w-full">
+          <TabsList className="grid w-full grid-cols-3 mb-6">
+            <TabsTrigger value="all" className="flex items-center space-x-2">
               <Users className="w-4 h-4" />
-              <span>Sample Players ({filteredMockPlayers.length})</span>
+              <span>
+                All Players (
+                {filteredMockPlayers.length + filteredSupabasePlayers.length})
+              </span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="watchlist"
+              className="flex items-center space-x-2"
+            >
+              <Heart className="w-4 h-4" />
+              <span>My Watchlist ({watchlist.length})</span>
             </TabsTrigger>
             <TabsTrigger
               value="database"
@@ -294,10 +323,12 @@ const Index = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="mock">
+          <TabsContent value="all">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-900">
-                Sample Player Database ({filteredMockPlayers.length} players)
+                All Players (
+                {filteredMockPlayers.length + filteredSupabasePlayers.length}{" "}
+                players)
               </h2>
               <div className="flex items-center space-x-2">
                 <Filter className="w-4 h-4 text-gray-500" />
@@ -309,21 +340,196 @@ const Index = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredMockPlayers.map((player) => (
-                <PlayerCard key={player.id} player={player} />
+                <PlayerCard
+                  key={player.id}
+                  player={player}
+                  isInWatchlist={isInWatchlist(player.id)}
+                  onToggleWatchlist={() => {
+                    if (isInWatchlist(player.id)) {
+                      removeFromWatchlist(player.id);
+                    } else {
+                      addToWatchlist({
+                        id: player.id,
+                        name: player.name,
+                        age: player.age,
+                        position: player.position,
+                        team: player.club,
+                        nationality: player.nationality,
+                        market_value: player.marketValue,
+                      });
+                    }
+                  }}
+                  onViewProfile={() => handleViewProfile(player)}
+                />
+              ))}
+              {filteredSupabasePlayers.map((player) => (
+                <SupabasePlayerCard
+                  key={player.id}
+                  player={player}
+                  isInWatchlist={isInWatchlist(player.id)}
+                  onToggleWatchlist={() => {
+                    if (isInWatchlist(player.id)) {
+                      removeFromWatchlist(player.id);
+                    } else {
+                      addToWatchlist({
+                        id: player.id,
+                        name: player.name,
+                        age: player.age,
+                        position: player.position,
+                        team: player.team,
+                        nationality: player.nationality,
+                        market_value: player.market_value,
+                      });
+                    }
+                  }}
+                  onViewProfile={() => handleViewProfile(player)}
+                />
               ))}
             </div>
 
-            {filteredMockPlayers.length === 0 && (
+            {filteredMockPlayers.length === 0 &&
+              filteredSupabasePlayers.length === 0 && (
+                <div className="text-center py-12">
+                  <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Search className="w-8 h-8 text-gray-400" />
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">
+                    No players found
+                  </h3>
+                  <p className="text-gray-500">
+                    Try adjusting your search criteria or filters
+                  </p>
+                </div>
+              )}
+          </TabsContent>
+
+          <TabsContent value="watchlist">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-900">
+                My Watchlist ({watchlist.length} players)
+              </h2>
+              <div className="flex items-center space-x-2">
+                <Heart className="w-4 h-4 text-pink-500" />
+                <span className="text-sm text-gray-500">
+                  Your saved players
+                </span>
+                {watchlist.length > 0 && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      if (confirm("Clear your entire watchlist?")) {
+                        clearWatchlist();
+                      }
+                    }}
+                    className="border-red-200 text-red-700 hover:bg-red-50"
+                  >
+                    <Trash2 className="w-3 h-3 mr-1" />
+                    Clear All
+                  </Button>
+                )}
+              </div>
+            </div>
+
+            {watchlist.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {watchlist.map((item) => (
+                  <Card
+                    key={item.id}
+                    className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white border-l-4 border-l-pink-500"
+                  >
+                    <CardContent className="p-6">
+                      {/* Header with Watchlist Icon */}
+                      <div className="flex items-center justify-between mb-4">
+                        <Badge
+                          variant="outline"
+                          className="bg-pink-50 text-pink-700 border-pink-200"
+                        >
+                          <Heart className="w-3 h-3 mr-1" />
+                          Watching
+                        </Badge>
+                        <div className="text-xs text-gray-500">
+                          ID: {item.id}
+                        </div>
+                      </div>
+
+                      {/* Player Image and Basic Info */}
+                      <div className="flex items-start space-x-4 mb-4">
+                        <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                          {item.name
+                            ? item.name
+                                .split(" ")
+                                .map((n) => n[0])
+                                .join("")
+                                .toUpperCase()
+                            : "??"}
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-bold text-lg text-gray-900 group-hover:text-pink-600 transition-colors">
+                            {item.name || "Unknown Player"}
+                          </h3>
+                          <div className="flex items-center space-x-2 text-sm text-gray-500 mb-2">
+                            <span>
+                              {item.age ? `${item.age} years` : "Age unknown"}
+                            </span>
+                            {item.nationality && (
+                              <>
+                                <span>•</span>
+                                <span>{item.nationality}</span>
+                              </>
+                            )}
+                          </div>
+                          <div className="flex items-center space-x-2 text-sm text-gray-500">
+                            <span>{item.team || "No team"}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Position and Market Value */}
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center space-x-2">
+                          <Badge variant="outline" className="text-xs">
+                            {item.position || "N/A"}
+                          </Badge>
+                          {item.market_value && (
+                            <Badge variant="secondary" className="text-xs">
+                              {item.market_value}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Action Button */}
+                      <Button
+                        variant="outline"
+                        className="w-full border-red-200 text-red-700 hover:bg-red-50"
+                        onClick={() => removeFromWatchlist(item.id)}
+                      >
+                        <Trash2 className="w-4 h-4 mr-2" />
+                        Remove from Watchlist
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : (
               <div className="text-center py-12">
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-8 h-8 text-gray-400" />
+                  <Heart className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="text-lg font-medium text-gray-900 mb-2">
-                  No players found
+                  Your watchlist is empty
                 </h3>
-                <p className="text-gray-500">
-                  Try adjusting your search criteria or filters
+                <p className="text-gray-500 mb-6">
+                  Start adding players to your watchlist by clicking the heart
+                  icon on any player card
                 </p>
+                <Button
+                  onClick={() => setActiveTab("all")}
+                  className="bg-gradient-to-r from-pink-600 to-red-600 hover:from-pink-700 hover:to-red-700"
+                >
+                  Browse Players
+                </Button>
               </div>
             )}
           </TabsContent>
@@ -372,7 +578,27 @@ const Index = () => {
               <>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                   {filteredSupabasePlayers.map((player) => (
-                    <SupabasePlayerCard key={player.id} player={player} />
+                    <SupabasePlayerCard
+                      key={player.id}
+                      player={player}
+                      isInWatchlist={isInWatchlist(player.id)}
+                      onToggleWatchlist={() => {
+                        if (isInWatchlist(player.id)) {
+                          removeFromWatchlist(player.id);
+                        } else {
+                          addToWatchlist({
+                            id: player.id,
+                            name: player.name,
+                            age: player.age,
+                            position: player.position,
+                            team: player.team,
+                            nationality: player.nationality,
+                            market_value: player.market_value,
+                          });
+                        }
+                      }}
+                      onViewProfile={() => handleViewProfile(player)}
+                    />
                   ))}
                 </div>
 
@@ -412,6 +638,13 @@ const Index = () => {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Player Profile Modal */}
+      <PlayerProfileModal
+        player={selectedPlayer}
+        isOpen={isProfileModalOpen}
+        onClose={handleCloseProfile}
+      />
     </div>
   );
 };
