@@ -272,10 +272,10 @@ const Index = () => {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Values</SelectItem>
-                  <SelectItem value="budget">Budget (≤€20M)</SelectItem>
-                  <SelectItem value="mid">Mid-Range (€21M-€50M)</SelectItem>
-                  <SelectItem value="premium">Premium (€51M-€100M)</SelectItem>
-                  <SelectItem value="elite">Elite (€100M+)</SelectItem>
+                  <SelectItem value="budget">≤€20M</SelectItem>
+                  <SelectItem value="mid">€21M-€50M</SelectItem>
+                  <SelectItem value="premium">€51M-€100M</SelectItem>
+                  <SelectItem value="elite">€100M+</SelectItem>
                 </SelectContent>
               </Select>
             </div>
