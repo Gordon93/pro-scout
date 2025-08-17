@@ -44,10 +44,8 @@ const SupabasePlayerCard = ({
       .toUpperCase();
   };
 
-  // Use club if available, otherwise fall back to team
-  const displayClub = player.club || player.team;
-  const displayGoals = player.goals || 0;
-  const displayAssists = player.assists || 0;
+  // Use team for display
+  const displayClub = player.team;
 
   return (
     <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white border-l-4 border-l-blue-500">
@@ -74,12 +72,6 @@ const SupabasePlayerCard = ({
             <div className="flex items-center space-x-2 text-sm text-gray-500">
               <MapPin className="w-4 h-4" />
               <span>{displayClub || "No club"}</span>
-              {player.league && (
-                <>
-                  <span>•</span>
-                  <span>{player.league}</span>
-                </>
-              )}
             </div>
           </div>
         </div>
@@ -102,18 +94,12 @@ const SupabasePlayerCard = ({
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-3 mb-4">
+        <div className="grid grid-cols-2 gap-3 mb-4">
           <div className="text-center">
             <div className="text-lg font-bold text-gray-900">
-              {displayGoals}
+              {player.age || "N/A"}
             </div>
-            <div className="text-xs text-gray-500">Goals</div>
-          </div>
-          <div className="text-center">
-            <div className="text-lg font-bold text-gray-900">
-              {displayAssists}
-            </div>
-            <div className="text-xs text-gray-500">Assists</div>
+            <div className="text-xs text-gray-500">Age</div>
           </div>
           <div className="text-center">
             <div className="text-lg font-bold text-green-600">
@@ -122,22 +108,6 @@ const SupabasePlayerCard = ({
             <div className="text-xs text-gray-500">Market Value</div>
           </div>
         </div>
-
-        {/* Strengths */}
-        {player.strengths && player.strengths.length > 0 && (
-          <div className="mb-4">
-            <div className="text-sm font-medium text-gray-700 mb-2">
-              Key Strengths
-            </div>
-            <div className="flex flex-wrap gap-1">
-              {player.strengths.slice(0, 3).map((strength, index) => (
-                <Badge key={index} variant="outline" className="text-xs">
-                  {strength}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Action Buttons */}
         <div className="flex space-x-2">

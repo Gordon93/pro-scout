@@ -41,7 +41,7 @@ const Index = () => {
   const [ageRange, setAgeRange] = useState("all");
   const [marketValueRange, setMarketValueRange] = useState("all");
 
-  const { data: supabasePlayers, isLoading, error } = useSupabasePlayers();
+  const { data: supabasePlayers, isLoading, error } = useSupabasePlayers(selectedLeague);
   const {
     watchlist,
     addToWatchlist,
@@ -90,13 +90,9 @@ const Index = () => {
         player.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         false ||
         player.team?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        false ||
-        player.club?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         false;
       const matchesPosition =
         selectedPosition === "all" || player.position === selectedPosition;
-      const matchesLeague =
-        selectedLeague === "all" || player.league === selectedLeague;
       const matchesAge =
         ageRange === "all" ||
         (ageRange === "young" && player.age && player.age <= 23) ||
@@ -134,7 +130,6 @@ const Index = () => {
       return (
         matchesSearch &&
         matchesPosition &&
-        matchesLeague &&
         matchesAge &&
         matchesMarketValue
       );
@@ -143,7 +138,6 @@ const Index = () => {
     supabasePlayers,
     searchQuery,
     selectedPosition,
-    selectedLeague,
     ageRange,
     marketValueRange,
   ]);
