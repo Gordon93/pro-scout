@@ -48,13 +48,6 @@ const PlayerCard = ({
     return colors[position] || "bg-gray-100 text-gray-800";
   };
 
-  const getRatingColor = (rating: number) => {
-    if (rating >= 85) return "text-green-600 bg-green-50";
-    if (rating >= 75) return "text-blue-600 bg-blue-50";
-    if (rating >= 65) return "text-yellow-600 bg-yellow-50";
-    return "text-gray-600 bg-gray-50";
-  };
-
   return (
     <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white">
       <CardContent className="p-6">
@@ -85,18 +78,11 @@ const PlayerCard = ({
           </div>
         </div>
 
-        {/* Position and Rating */}
-        <div className="flex items-center justify-between mb-4">
+        {/* Position */}
+        <div className="flex items-center justify-start mb-4">
           <Badge className={getPositionColor(player.position)}>
             {player.position}
           </Badge>
-          <div
-            className={`px-3 py-1 rounded-full font-bold text-lg ${getRatingColor(
-              player.overallRating
-            )}`}
-          >
-            {player.overallRating}
-          </div>
         </div>
 
         {/* Stats */}

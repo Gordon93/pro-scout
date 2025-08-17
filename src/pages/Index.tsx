@@ -173,6 +173,9 @@ const Index = () => {
               </div>
             </div>
             <div className="flex items-center space-x-4">
+              <Button variant="ghost" onClick={() => navigate("/about")}>
+                About
+              </Button>
               <Button variant="outline" onClick={() => navigate("/signin")}>
                 Sign In
               </Button>
@@ -183,24 +186,12 @@ const Index = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <StatsCard
             title="Total Players"
             value={totalPlayers.toString()}
             icon={<Star className="w-5 h-5" />}
             trend="+12% this month"
-          />
-          <StatsCard
-            title="Average Rating"
-            value={averageRating}
-            icon={<TrendingUp className="w-5 h-5" />}
-            trend="Top tier talent"
-          />
-          <StatsCard
-            title="Leagues Covered"
-            value={topLeagues.toString()}
-            icon={<MapPin className="w-5 h-5" />}
-            trend="Global coverage"
           />
           <StatsCard
             title="My Watchlist"
@@ -299,7 +290,7 @@ const Index = () => {
 
         {/* Tabbed Player Views */}
         <Tabs defaultValue="all" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-6">
+          <TabsList className="grid w-full grid-cols-2 mb-6">
             <TabsTrigger value="all" className="flex items-center space-x-2">
               <Users className="w-4 h-4" />
               <span>
@@ -313,13 +304,6 @@ const Index = () => {
             >
               <Heart className="w-4 h-4" />
               <span>My Watchlist ({watchlist.length})</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="database"
-              className="flex items-center space-x-2"
-            >
-              <Database className="w-4 h-4" />
-              <span>Database Players ({filteredSupabasePlayers.length})</span>
             </TabsTrigger>
           </TabsList>
 
@@ -440,7 +424,7 @@ const Index = () => {
                   >
                     <CardContent className="p-6">
                       {/* Header with Watchlist Icon */}
-                      <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center justify-start mb-4">
                         <Badge
                           variant="outline"
                           className="bg-pink-50 text-pink-700 border-pink-200"
@@ -448,9 +432,6 @@ const Index = () => {
                           <Heart className="w-3 h-3 mr-1" />
                           Watching
                         </Badge>
-                        <div className="text-xs text-gray-500">
-                          ID: {item.id}
-                        </div>
                       </div>
 
                       {/* Player Image and Basic Info */}
@@ -531,109 +512,6 @@ const Index = () => {
                   Browse Players
                 </Button>
               </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="database">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">
-                Supabase Player Database ({filteredSupabasePlayers.length}{" "}
-                players)
-              </h2>
-              <div className="flex items-center space-x-2">
-                <Database className="w-4 h-4 text-blue-500" />
-                <span className="text-sm text-gray-500">
-                  Live from database
-                </span>
-              </div>
-            </div>
-
-            {isLoading && (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
-                  <Database className="w-8 h-8 text-blue-500" />
-                </div>
-                <h3 className="text-lg font-medium text-gray-900 mb-2">
-                  Loading players...
-                </h3>
-                <p className="text-gray-500">Fetching data from Supabase</p>
-              </div>
-            )}
-
-            {error && (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Database className="w-8 h-8 text-red-500" />
-                </div>
-                <h3 className="text-lg font-medium text-gray-900 mb-2">
-                  Error loading players
-                </h3>
-                <p className="text-gray-500">
-                  Failed to fetch data from database
-                </p>
-              </div>
-            )}
-
-            {!isLoading && !error && (
-              <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {filteredSupabasePlayers.map((player) => (
-                    <SupabasePlayerCard
-                      key={player.id}
-                      player={player}
-                      isInWatchlist={isInWatchlist(player.id)}
-                      onToggleWatchlist={() => {
-                        if (isInWatchlist(player.id)) {
-                          removeFromWatchlist(player.id);
-                        } else {
-                          addToWatchlist({
-                            id: player.id,
-                            name: player.name,
-                            age: player.age,
-                            position: player.position,
-                            team: player.team,
-                            nationality: player.nationality,
-                            market_value: player.market_value,
-                          });
-                        }
-                      }}
-                      onViewProfile={() => handleViewProfile(player)}
-                    />
-                  ))}
-                </div>
-
-                {filteredSupabasePlayers.length === 0 &&
-                  supabasePlayers &&
-                  supabasePlayers.length > 0 && (
-                    <div className="text-center py-12">
-                      <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <Search className="w-8 h-8 text-gray-400" />
-                      </div>
-                      <h3 className="text-lg font-medium text-gray-900 mb-2">
-                        No players found
-                      </h3>
-                      <p className="text-gray-500">
-                        Try adjusting your search criteria or filters
-                      </p>
-                    </div>
-                  )}
-
-                {filteredSupabasePlayers.length === 0 &&
-                  (!supabasePlayers || supabasePlayers.length === 0) && (
-                    <div className="text-center py-12">
-                      <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <Database className="w-8 h-8 text-gray-400" />
-                      </div>
-                      <h3 className="text-lg font-medium text-gray-900 mb-2">
-                        No players in database
-                      </h3>
-                      <p className="text-gray-500">
-                        Add some players to your Supabase database to see them
-                        here
-                      </p>
-                    </div>
-                  )}
-              </>
             )}
           </TabsContent>
         </Tabs>

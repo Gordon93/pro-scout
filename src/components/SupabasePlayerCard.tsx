@@ -1,14 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  MapPin,
-  Calendar,
-  Eye,
-  Database,
-  TrendingUp,
-  Heart,
-} from "lucide-react";
+import { MapPin, Calendar, Eye, TrendingUp, Heart } from "lucide-react";
 import { SupabasePlayer } from "@/hooks/useSupabasePlayers";
 
 interface SupabasePlayerCardProps {
@@ -42,14 +35,6 @@ const SupabasePlayerCard = ({
     return colors[position] || "bg-gray-100 text-gray-800";
   };
 
-  const getRatingColor = (rating: number | null) => {
-    if (!rating) return "text-gray-600 bg-gray-50";
-    if (rating >= 85) return "text-green-600 bg-green-50";
-    if (rating >= 75) return "text-blue-600 bg-blue-50";
-    if (rating >= 65) return "text-yellow-600 bg-yellow-50";
-    return "text-gray-600 bg-gray-50";
-  };
-
   const getInitials = (name: string | null) => {
     if (!name) return "??";
     return name
@@ -67,18 +52,6 @@ const SupabasePlayerCard = ({
   return (
     <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white border-l-4 border-l-blue-500">
       <CardContent className="p-6">
-        {/* Header with Database Icon */}
-        <div className="flex items-center justify-between mb-4">
-          <Badge
-            variant="outline"
-            className="bg-blue-50 text-blue-700 border-blue-200"
-          >
-            <Database className="w-3 h-3 mr-1" />
-            Database
-          </Badge>
-          <div className="text-xs text-gray-500">ID: {player.id}</div>
-        </div>
-
         {/* Player Image and Basic Info */}
         <div className="flex items-start space-x-4 mb-4">
           <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
@@ -126,15 +99,6 @@ const SupabasePlayerCard = ({
               </Badge>
             )}
           </div>
-          {player.overall_rating && (
-            <div
-              className={`px-3 py-1 rounded-full font-bold text-lg ${getRatingColor(
-                player.overall_rating
-              )}`}
-            >
-              {player.overall_rating}
-            </div>
-          )}
         </div>
 
         {/* Stats */}

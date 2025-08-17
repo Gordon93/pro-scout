@@ -205,10 +205,6 @@ const PlayerProfileModal = ({
               </h3>
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Player ID:</span>
-                  <span className="font-mono text-sm">{player.id}</span>
-                </div>
-                <div className="flex justify-between">
                   <span className="text-gray-600">Name:</span>
                   <span className="font-medium">
                     {player.name || "Not specified"}

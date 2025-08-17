@@ -64,6 +64,7 @@ const UserPanel = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [isAddingPlayer, setIsAddingPlayer] = useState(false);
+  const [editingPlayer, setEditingPlayer] = useState<Player | null>(null);
 
   const [isAuthChecking, setIsAuthChecking] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -107,7 +108,7 @@ const UserPanel = () => {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["admin-players"],
+    queryKey: ["players"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("Players")
@@ -158,7 +159,7 @@ const UserPanel = () => {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-players"] });
+      queryClient.invalidateQueries({ queryKey: ["players"] });
       queryClient.invalidateQueries({ queryKey: ["supabase-players"] });
       toast.success("Player added successfully!");
       resetForm();
@@ -167,6 +168,43 @@ const UserPanel = () => {
     onError: (error) => {
       console.error("Error adding player:", error);
       toast.error("Failed to add player. Please try again.");
+    },
+  });
+
+  // Edit player mutation
+  const editPlayerMutation = useMutation({
+    mutationFn: async ({
+      playerId,
+      playerData,
+    }: {
+      playerId: number;
+      playerData: TablesInsert<"Players">;
+    }) => {
+      const { data, error } = await supabase
+        .from("Players")
+        .update(playerData)
+        .eq("id", playerId)
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Error updating player:", error);
+        throw error;
+      }
+
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["players"] });
+      queryClient.invalidateQueries({ queryKey: ["supabase-players"] });
+      toast.success("Player updated successfully!");
+      setEditingPlayer(null);
+      setIsAddingPlayer(false);
+      resetForm();
+    },
+    onError: (error) => {
+      console.error("Error updating player:", error);
+      toast.error("Failed to update player. Please try again.");
     },
   });
 
@@ -184,7 +222,7 @@ const UserPanel = () => {
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-players"] });
+      queryClient.invalidateQueries({ queryKey: ["players"] });
       queryClient.invalidateQueries({ queryKey: ["supabase-players"] });
       toast.success("Player deleted successfully!");
     },
@@ -231,7 +269,36 @@ const UserPanel = () => {
       video_url: formData.video_url.trim() || null,
     };
 
-    addPlayerMutation.mutate(playerData as TablesInsert<"Players">);
+    if (editingPlayer) {
+      // Edit mode
+      editPlayerMutation.mutate({
+        playerId: editingPlayer.id,
+        playerData: playerData as TablesInsert<"Players">,
+      });
+    } else {
+      // Add mode
+      addPlayerMutation.mutate(playerData as TablesInsert<"Players">);
+    }
+  };
+
+  const handleEditPlayer = (player: Player) => {
+    setEditingPlayer(player);
+    setFormData({
+      name: player.name || "",
+      age: player.age,
+      position: player.position || "",
+      team: player.team || "",
+      nationality: player.nationality || "",
+      market_value: player.market_value || "",
+      video_url: player.video_url || "",
+    });
+    setIsAddingPlayer(true); // Show the form
+  };
+
+  const handleCancelEdit = () => {
+    setEditingPlayer(null);
+    resetForm();
+    setIsAddingPlayer(false);
   };
 
   const handleDeletePlayer = (playerId: number, playerName: string) => {
@@ -293,12 +360,8 @@ const UserPanel = () => {
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <Button
-                onClick={() => setIsAddingPlayer((prev) => !prev)}
-                className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white"
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                {isAddingPlayer ? "Hide Form" : "Add Player"}
+              <Button variant="ghost" onClick={() => navigate("/about")}>
+                About
               </Button>
               <Button variant="outline" onClick={handleSignOut}>
                 <LogOut className="w-4 h-4 mr-2" />
@@ -311,8 +374,8 @@ const UserPanel = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card>
+        <div className="flex items-center justify-center gap-8 mb-8">
+          <Card className="max-w-sm">
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
@@ -329,40 +392,15 @@ const UserPanel = () => {
               </div>
             </CardContent>
           </Card>
-          <Card>
-            <CardContent className="p-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <Plus className="w-6 h-6 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-600">
-                    Add Player
-                  </p>
-                  <p className="text-2xl font-bold text-gray-900">
-                    {isAddingPlayer ? "Active" : "Ready"}
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-                  <Trash2 className="w-6 h-6 text-red-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-600">
-                    Delete Player
-                  </p>
-                  <p className="text-2xl font-bold text-gray-900">
-                    {deletePlayerMutation.isPending ? "Deleting..." : "Ready"}
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          {!editingPlayer && !isAddingPlayer && (
+            <Button
+              onClick={() => setIsAddingPlayer(true)}
+              className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Add Player
+            </Button>
+          )}
         </div>
 
         {/* Add Player Form */}
@@ -370,8 +408,12 @@ const UserPanel = () => {
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
-                <Plus className="w-5 h-5" />
-                <span>Add New Player</span>
+                {editingPlayer ? (
+                  <Edit className="w-5 h-5" />
+                ) : (
+                  <Plus className="w-5 h-5" />
+                )}
+                <span>{editingPlayer ? "Edit Player" : "Add New Player"}</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -479,27 +521,30 @@ const UserPanel = () => {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => {
-                      setIsAddingPlayer(false);
-                      resetForm();
-                    }}
+                    onClick={handleCancelEdit}
                   >
                     Cancel
                   </Button>
                   <Button
                     type="submit"
-                    disabled={addPlayerMutation.isPending}
+                    disabled={
+                      addPlayerMutation.isPending ||
+                      editPlayerMutation.isPending
+                    }
                     className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700"
                   >
-                    {addPlayerMutation.isPending ? (
+                    {addPlayerMutation.isPending ||
+                    editPlayerMutation.isPending ? (
                       <>
                         <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
-                        Adding Player...
+                        {editingPlayer
+                          ? "Updating Player..."
+                          : "Adding Player..."}
                       </>
                     ) : (
                       <>
                         <Save className="w-4 h-4 mr-2" />
-                        Add Player
+                        {editingPlayer ? "Update Player" : "Add Player"}
                       </>
                     )}
                   </Button>
@@ -622,9 +667,7 @@ const UserPanel = () => {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                onClick={() => {
-                                  toast.info("Edit functionality coming soon!");
-                                }}
+                                onClick={() => handleEditPlayer(player)}
                               >
                                 <Edit className="w-3 h-3" />
                               </Button>
