@@ -38,10 +38,27 @@ const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPosition, setSelectedPosition] = useState("all");
   const [selectedLeague, setSelectedLeague] = useState("all");
+  const [selectedTeam, setSelectedTeam] = useState("all");
   const [ageRange, setAgeRange] = useState("all");
   const [marketValueRange, setMarketValueRange] = useState("all");
+  const [customMinValue, setCustomMinValue] = useState("");
+  const [customMaxValue, setCustomMaxValue] = useState("");
 
-  const { data: supabasePlayers, isLoading, error } = useSupabasePlayers(selectedLeague);
+  // Only load players when user has made filter selections (not showing all initially)
+  const shouldLoadPlayers =
+    selectedLeague !== "all" ||
+    selectedTeam !== "all" ||
+    selectedPosition !== "all" ||
+    ageRange !== "all" ||
+    marketValueRange !== "all" ||
+    searchQuery.trim() !== "" ||
+    customMinValue.trim() !== "" ||
+    customMaxValue.trim() !== "";
+  const {
+    data: supabasePlayers,
+    isLoading,
+    error,
+  } = useSupabasePlayers(shouldLoadPlayers ? selectedLeague : undefined);
   const {
     watchlist,
     addToWatchlist,
@@ -93,6 +110,8 @@ const Index = () => {
         false;
       const matchesPosition =
         selectedPosition === "all" || player.position === selectedPosition;
+      const matchesTeam =
+        selectedTeam === "all" || player.team === selectedTeam;
       const matchesAge =
         ageRange === "all" ||
         (ageRange === "young" && player.age && player.age <= 23) ||
@@ -104,14 +123,35 @@ const Index = () => {
 
       // Market value filtering
       const matchesMarketValue = (() => {
-        if (marketValueRange === "all") return true;
-
         const marketValue = player.market_value;
-        if (!marketValue) return false;
+        if (!marketValue)
+          return (
+            marketValueRange === "all" && !customMinValue && !customMaxValue
+          );
 
         // Extract numeric value from market value string (e.g., "€120M" -> 120)
         const numericValue = parseInt(marketValue.replace(/[^0-9]/g, ""));
-        if (isNaN(numericValue)) return false;
+        if (isNaN(numericValue))
+          return (
+            marketValueRange === "all" && !customMinValue && !customMaxValue
+          );
+
+        // Handle custom range first
+        if (customMinValue || customMaxValue) {
+          const minValue = customMinValue ? parseFloat(customMinValue) : 0;
+          const maxValue = customMaxValue
+            ? parseFloat(customMaxValue)
+            : Infinity;
+
+          if (isNaN(minValue) && customMinValue) return false;
+          if (isNaN(maxValue) && customMaxValue) return false;
+
+          return numericValue >= minValue && numericValue <= maxValue;
+        }
+
+        // Handle predefined ranges
+        if (marketValueRange === "all") return true;
+        if (marketValueRange === "custom") return true; // Custom range handled above
 
         switch (marketValueRange) {
           case "budget":
@@ -130,6 +170,7 @@ const Index = () => {
       return (
         matchesSearch &&
         matchesPosition &&
+        matchesTeam &&
         matchesAge &&
         matchesMarketValue
       );
@@ -138,16 +179,46 @@ const Index = () => {
     supabasePlayers,
     searchQuery,
     selectedPosition,
+    selectedTeam,
     ageRange,
     marketValueRange,
+    customMinValue,
+    customMaxValue,
   ]);
 
-  const totalPlayers = playerData.length + (supabasePlayers?.length || 0);
-  const averageRating = (
-    playerData.reduce((sum, player) => sum + player.overallRating, 0) /
-    playerData.length
-  ).toFixed(1);
-  const topLeagues = [...new Set(playerData.map((p) => p.league))].length;
+  const totalPlayers = shouldLoadPlayers
+    ? filteredMockPlayers.length + filteredSupabasePlayers.length
+    : "990+";
+  const activeFilters = [
+    selectedLeague !== "all" ? "League" : null,
+    selectedTeam !== "all" ? "Team" : null,
+    selectedPosition !== "all" ? "Position" : null,
+    ageRange !== "all" ? "Age" : null,
+    marketValueRange !== "all" ? "Value" : null,
+    customMinValue.trim() !== "" || customMaxValue.trim() !== ""
+      ? "Custom Range"
+      : null,
+    searchQuery.trim() !== "" ? "Search" : null,
+  ].filter(Boolean).length;
+
+  // Get available teams from selected league
+  const availableTeams = useMemo(() => {
+    if (selectedLeague === "all" || !supabasePlayers) return [];
+
+    const teams = supabasePlayers
+      .filter((player) => player.team)
+      .map((player) => player.team!)
+      .filter((team, index, array) => array.indexOf(team) === index)
+      .sort();
+
+    return teams;
+  }, [supabasePlayers, selectedLeague]);
+
+  // Reset team selection when league changes
+  const handleLeagueChange = (league: string) => {
+    setSelectedLeague(league);
+    setSelectedTeam("all"); // Reset team when league changes
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50">
@@ -167,7 +238,11 @@ const Index = () => {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" onClick={() => navigate("/about")}>
+              <Button
+                variant="ghost"
+                onClick={() => navigate("/about")}
+                className="text-blue-900 hover:text-blue-800 hover:bg-blue-50"
+              >
                 About
               </Button>
               <Button variant="outline" onClick={() => navigate("/signin")}>
@@ -184,14 +259,30 @@ const Index = () => {
           <StatsCard
             title="Total Players"
             value={totalPlayers.toString()}
-            icon={<Star className="w-5 h-5" />}
-            trend="+12% this month"
+            icon={<Users className="w-5 h-5" />}
+            trend={
+              shouldLoadPlayers
+                ? "Matching your filters"
+                : "Available in database"
+            }
           />
           <StatsCard
-            title="My Watchlist"
-            value={watchlist.length.toString()}
-            icon={<Heart className="w-5 h-5" />}
-            trend="Track your favorites"
+            title={shouldLoadPlayers ? "Active Filters" : "My Watchlist"}
+            value={
+              shouldLoadPlayers
+                ? activeFilters.toString()
+                : watchlist.length.toString()
+            }
+            icon={
+              shouldLoadPlayers ? (
+                <Filter className="w-5 h-5" />
+              ) : (
+                <Heart className="w-5 h-5" />
+              )
+            }
+            trend={
+              shouldLoadPlayers ? "Applied to search" : "Track your favorites"
+            }
           />
         </div>
 
@@ -204,7 +295,7 @@ const Index = () => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <Input
@@ -237,7 +328,7 @@ const Index = () => {
                 </SelectContent>
               </Select>
 
-              <Select value={selectedLeague} onValueChange={setSelectedLeague}>
+              <Select value={selectedLeague} onValueChange={handleLeagueChange}>
                 <SelectTrigger>
                   <SelectValue placeholder="League" />
                 </SelectTrigger>
@@ -248,6 +339,31 @@ const Index = () => {
                   <SelectItem value="Bundesliga">Bundesliga</SelectItem>
                   <SelectItem value="Serie A">Serie A</SelectItem>
                   <SelectItem value="Ligue 1">Ligue 1</SelectItem>
+                </SelectContent>
+              </Select>
+
+              {/* Team Dropdown - only show when a league is selected */}
+              <Select
+                value={selectedTeam}
+                onValueChange={setSelectedTeam}
+                disabled={
+                  selectedLeague === "all" || availableTeams.length === 0
+                }
+              >
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={
+                      selectedLeague === "all" ? "Select League First" : "Team"
+                    }
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Teams</SelectItem>
+                  {availableTeams.map((team) => (
+                    <SelectItem key={team} value={team}>
+                      {team}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
 
@@ -265,7 +381,13 @@ const Index = () => {
 
               <Select
                 value={marketValueRange}
-                onValueChange={setMarketValueRange}
+                onValueChange={(value) => {
+                  setMarketValueRange(value);
+                  if (value !== "custom") {
+                    setCustomMinValue("");
+                    setCustomMaxValue("");
+                  }
+                }}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Market Value" />
@@ -276,9 +398,62 @@ const Index = () => {
                   <SelectItem value="mid">€21M-€50M</SelectItem>
                   <SelectItem value="premium">€51M-€100M</SelectItem>
                   <SelectItem value="elite">€100M+</SelectItem>
+                  <SelectItem value="custom">Custom Range</SelectItem>
                 </SelectContent>
               </Select>
             </div>
+
+            {/* Custom Range Inputs */}
+            {marketValueRange === "custom" && (
+              <div className="mt-4">
+                <div className="flex items-center space-x-3">
+                  <div className="flex-1">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Min Value (€M)
+                    </label>
+                    <Input
+                      type="number"
+                      placeholder="e.g., 0.5"
+                      value={customMinValue}
+                      onChange={(e) => setCustomMinValue(e.target.value)}
+                      className="w-full"
+                      min="0"
+                      step="0.1"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Max Value (€M)
+                    </label>
+                    <Input
+                      type="number"
+                      placeholder="e.g., 25.5"
+                      value={customMaxValue}
+                      onChange={(e) => setCustomMaxValue(e.target.value)}
+                      className="w-full"
+                      min="0"
+                      step="0.1"
+                    />
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setCustomMinValue("");
+                      setCustomMaxValue("");
+                      setMarketValueRange("all");
+                    }}
+                    className="mt-6"
+                  >
+                    Clear
+                  </Button>
+                </div>
+                <p className="text-xs text-gray-500 mt-2">
+                  Enter values in millions (e.g., 0.5 for €500K, 25.5 for
+                  €25.5M). Leave blank for no limit.
+                </p>
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -365,20 +540,47 @@ const Index = () => {
               ))}
             </div>
 
-            {filteredMockPlayers.length === 0 &&
-              filteredSupabasePlayers.length === 0 && (
-                <div className="text-center py-12">
-                  <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Search className="w-8 h-8 text-gray-400" />
-                  </div>
-                  <h3 className="text-lg font-medium text-gray-900 mb-2">
-                    No players found
-                  </h3>
-                  <p className="text-gray-500">
-                    Try adjusting your search criteria or filters
-                  </p>
+            {!shouldLoadPlayers ? (
+              <div className="text-center py-16">
+                <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Filter className="w-10 h-10 text-blue-500" />
                 </div>
-              )}
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                  Use filters to discover players
+                </h3>
+                <p className="text-gray-600 mb-6 max-w-md mx-auto">
+                  Select a league, position, age range, or use the search bar to
+                  explore our database of professional football players.
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 text-sm text-gray-500">
+                  <span className="px-3 py-1 bg-gray-100 rounded-full">
+                    Premier League
+                  </span>
+                  <span className="px-3 py-1 bg-gray-100 rounded-full">
+                    La Liga
+                  </span>
+                  <span className="px-3 py-1 bg-gray-100 rounded-full">
+                    Serie A
+                  </span>
+                  <span className="px-3 py-1 bg-gray-100 rounded-full">
+                    990+ Players
+                  </span>
+                </div>
+              </div>
+            ) : filteredMockPlayers.length === 0 &&
+              filteredSupabasePlayers.length === 0 ? (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Search className="w-8 h-8 text-gray-400" />
+                </div>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">
+                  No players found
+                </h3>
+                <p className="text-gray-500">
+                  Try adjusting your search criteria or filters
+                </p>
+              </div>
+            ) : null}
           </TabsContent>
 
           <TabsContent value="watchlist">

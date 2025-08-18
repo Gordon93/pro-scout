@@ -34,5 +34,6 @@ export const useSupabasePlayers = (league?: string) => {
 
       return (data || []) as SupabasePlayer[];
     },
+    enabled: league !== undefined, // Only run query when league is provided
   });
 };

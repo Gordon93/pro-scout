@@ -1,0 +1,1645 @@
+{
+  "league": "Serie A",
+  "teams": [
+    {
+      "name": "AC Milan",
+      "squad": [
+        {
+          "name": "Mike Maignan",
+          "position": "GK",
+          "nationality": "France",
+          "dateOfBirth": "1995-07-03",
+          "age": 30
+        },
+        {
+          "name": "Theo Hernández",
+          "position": "LB",
+          "nationality": "France",
+          "dateOfBirth": "1997-10-06",
+          "age": 27
+        },
+        {
+          "name": "Fikayo Tomori",
+          "position": "CB",
+          "nationality": "England",
+          "dateOfBirth": "1997-12-19",
+          "age": 27
+        },
+        {
+          "name": "Matteo Gabbia",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-10-21",
+          "age": 25
+        },
+        {
+          "name": "Davide Calabria",
+          "position": "RB",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-12-06",
+          "age": 28
+        },
+        {
+          "name": "Tijjani Reijnders",
+          "position": "CM",
+          "nationality": "Netherlands",
+          "dateOfBirth": "1998-07-29",
+          "age": 27
+        },
+        {
+          "name": "Youssouf Fofana",
+          "position": "CM",
+          "nationality": "France",
+          "dateOfBirth": "1999-01-10",
+          "age": 26
+        },
+        {
+          "name": "Christian Pulisic",
+          "position": "LW",
+          "nationality": "USA",
+          "dateOfBirth": "1998-09-18",
+          "age": 26
+        },
+        {
+          "name": "Rafael Leão",
+          "position": "LW",
+          "nationality": "Portugal",
+          "dateOfBirth": "1999-06-10",
+          "age": 26
+        },
+        {
+          "name": "Álvaro Morata",
+          "position": "ST",
+          "nationality": "Spain",
+          "dateOfBirth": "1992-10-23",
+          "age": 32
+        },
+        {
+          "name": "Tammy Abraham",
+          "position": "ST",
+          "nationality": "England",
+          "dateOfBirth": "1997-10-02",
+          "age": 27
+        }
+      ]
+    },
+    {
+      "name": "Inter Milan",
+      "squad": [
+        {
+          "name": "Yann Sommer",
+          "position": "GK",
+          "nationality": "Switzerland",
+          "dateOfBirth": "1988-12-17",
+          "age": 36
+        },
+        {
+          "name": "Alessandro Bastoni",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-04-13",
+          "age": 26
+        },
+        {
+          "name": "Stefan de Vrij",
+          "position": "CB",
+          "nationality": "Netherlands",
+          "dateOfBirth": "1992-02-05",
+          "age": 33
+        },
+        {
+          "name": "Francesco Acerbi",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1988-02-10",
+          "age": 37
+        },
+        {
+          "name": "Denzel Dumfries",
+          "position": "RB",
+          "nationality": "Netherlands",
+          "dateOfBirth": "1996-04-18",
+          "age": 29
+        },
+        {
+          "name": "Nicolò Barella",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-02-07",
+          "age": 28
+        },
+        {
+          "name": "Hakan Çalhanoğlu",
+          "position": "CM",
+          "nationality": "Turkey",
+          "dateOfBirth": "1994-02-08",
+          "age": 31
+        },
+        {
+          "name": "Henrikh Mkhitaryan",
+          "position": "CM",
+          "nationality": "Armenia",
+          "dateOfBirth": "1989-01-21",
+          "age": 36
+        },
+        {
+          "name": "Federico Dimarco",
+          "position": "LW",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-11-10",
+          "age": 27
+        },
+        {
+          "name": "Lautaro Martínez",
+          "position": "ST",
+          "nationality": "Argentina",
+          "dateOfBirth": "1997-08-22",
+          "age": 27
+        },
+        {
+          "name": "Marcus Thuram",
+          "position": "ST",
+          "nationality": "France",
+          "dateOfBirth": "1997-08-06",
+          "age": 28
+        }
+      ]
+    },
+    {
+      "name": "Juventus",
+      "squad": [
+        {
+          "name": "Michele Di Gregorio",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-07-18",
+          "age": 28
+        },
+        {
+          "name": "Andrea Cambiaso",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "2000-02-01",
+          "age": 25
+        },
+        {
+          "name": "Gleison Bremer",
+          "position": "CB",
+          "nationality": "Brazil",
+          "dateOfBirth": "1997-03-18",
+          "age": 28
+        },
+        {
+          "name": "Federico Gatti",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1998-06-24",
+          "age": 27
+        },
+        {
+          "name": "Juan Cuadrado",
+          "position": "RB",
+          "nationality": "Colombia",
+          "dateOfBirth": "1988-05-26",
+          "age": 37
+        },
+        {
+          "name": "Manuel Locatelli",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "1998-01-08",
+          "age": 27
+        },
+        {
+          "name": "Adrien Rabiot",
+          "position": "CM",
+          "nationality": "France",
+          "dateOfBirth": "1995-04-03",
+          "age": 30
+        },
+        {
+          "name": "Weston McKennie",
+          "position": "CM",
+          "nationality": "USA",
+          "dateOfBirth": "1998-08-28",
+          "age": 26
+        },
+        {
+          "name": "Kenan Yıldız",
+          "position": "LW",
+          "nationality": "Turkey",
+          "dateOfBirth": "2005-05-04",
+          "age": 20
+        },
+        {
+          "name": "Dušan Vlahović",
+          "position": "ST",
+          "nationality": "Serbia",
+          "dateOfBirth": "2000-01-28",
+          "age": 25
+        },
+        {
+          "name": "Federico Chiesa",
+          "position": "RW",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-10-25",
+          "age": 27
+        }
+      ]
+    },
+    {
+      "name": "SSC Napoli",
+      "squad": [
+        {
+          "name": "Alex Meret",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-03-22",
+          "age": 28
+        },
+        {
+          "name": "Mathías Olivera",
+          "position": "LB",
+          "nationality": "Uruguay",
+          "dateOfBirth": "1997-10-31",
+          "age": 27
+        },
+        {
+          "name": "Amir Rrahmani",
+          "position": "CB",
+          "nationality": "Kosovo",
+          "dateOfBirth": "1994-02-24",
+          "age": 31
+        },
+        {
+          "name": "Alessandro Buongiorno",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-06-06",
+          "age": 26
+        },
+        {
+          "name": "Giovanni Di Lorenzo",
+          "position": "RB",
+          "nationality": "Italy",
+          "dateOfBirth": "1993-08-04",
+          "age": 32
+        },
+        {
+          "name": "Stanislav Lobotka",
+          "position": "CM",
+          "nationality": "Slovakia",
+          "dateOfBirth": "1994-11-25",
+          "age": 30
+        },
+        {
+          "name": "Frank Anguissa",
+          "position": "CM",
+          "nationality": "Cameroon",
+          "dateOfBirth": "1995-11-16",
+          "age": 29
+        },
+        {
+          "name": "Scott McTominay",
+          "position": "CM",
+          "nationality": "Scotland",
+          "dateOfBirth": "1996-12-08",
+          "age": 28
+        },
+        {
+          "name": "Khvicha Kvaratskhelia",
+          "position": "LW",
+          "nationality": "Georgia",
+          "dateOfBirth": "2001-02-12",
+          "age": 24
+        },
+        {
+          "name": "Romelu Lukaku",
+          "position": "ST",
+          "nationality": "Belgium",
+          "dateOfBirth": "1993-05-13",
+          "age": 32
+        },
+        {
+          "name": "Matteo Politano",
+          "position": "RW",
+          "nationality": "Italy",
+          "dateOfBirth": "1993-08-03",
+          "age": 32
+        }
+      ]
+    },
+    {
+      "name": "AS Roma",
+      "squad": [
+        {
+          "name": "Mile Svilar",
+          "position": "GK",
+          "nationality": "Belgium",
+          "dateOfBirth": "1999-08-27",
+          "age": 25
+        },
+        {
+          "name": "Angeliño",
+          "position": "LB",
+          "nationality": "Spain",
+          "dateOfBirth": "1997-01-04",
+          "age": 28
+        },
+        {
+          "name": "Gianluca Mancini",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-04-17",
+          "age": 29
+        },
+        {
+          "name": "Evan Ndicka",
+          "position": "CB",
+          "nationality": "France",
+          "dateOfBirth": "1999-08-20",
+          "age": 25
+        },
+        {
+          "name": "Zeki Çelik",
+          "position": "RB",
+          "nationality": "Turkey",
+          "dateOfBirth": "1997-02-24",
+          "age": 28
+        },
+        {
+          "name": "Lorenzo Pellegrini",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-06-19",
+          "age": 29
+        },
+        {
+          "name": "Leandro Paredes",
+          "position": "CM",
+          "nationality": "Argentina",
+          "dateOfBirth": "1994-06-29",
+          "age": 31
+        },
+        {
+          "name": "Niccolò Pisilli",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "2004-09-15",
+          "age": 20
+        },
+        {
+          "name": "Paulo Dybala",
+          "position": "CAM",
+          "nationality": "Argentina",
+          "dateOfBirth": "1993-11-15",
+          "age": 31
+        },
+        {
+          "name": "Artem Dovbyk",
+          "position": "ST",
+          "nationality": "Ukraine",
+          "dateOfBirth": "1997-06-21",
+          "age": 28
+        },
+        {
+          "name": "Stephan El Shaarawy",
+          "position": "LW",
+          "nationality": "Italy",
+          "dateOfBirth": "1992-10-27",
+          "age": 32
+        }
+      ]
+    },
+    {
+      "name": "Lazio",
+      "squad": [
+        {
+          "name": "Ivan Provedel",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1994-03-17",
+          "age": 31
+        },
+        {
+          "name": "Nuno Tavares",
+          "position": "LB",
+          "nationality": "Portugal",
+          "dateOfBirth": "2000-01-26",
+          "age": 25
+        },
+        {
+          "name": "Patric",
+          "position": "CB",
+          "nationality": "Spain",
+          "dateOfBirth": "1993-04-17",
+          "age": 32
+        },
+        {
+          "name": "Alessio Romagnoli",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1995-01-12",
+          "age": 30
+        },
+        {
+          "name": "Adam Marušić",
+          "position": "RB",
+          "nationality": "Montenegro",
+          "dateOfBirth": "1992-10-17",
+          "age": 32
+        },
+        {
+          "name": "Mattéo Guendouzi",
+          "position": "CM",
+          "nationality": "France",
+          "dateOfBirth": "1999-04-14",
+          "age": 26
+        },
+        {
+          "name": "Nicolò Rovella",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "2001-12-04",
+          "age": 23
+        },
+        {
+          "name": "Matías Vecino",
+          "position": "CM",
+          "nationality": "Uruguay",
+          "dateOfBirth": "1991-08-24",
+          "age": 33
+        },
+        {
+          "name": "Felipe Anderson",
+          "position": "RW",
+          "nationality": "Brazil",
+          "dateOfBirth": "1993-04-15",
+          "age": 32
+        },
+        {
+          "name": "Ciro Immobile",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "1990-02-20",
+          "age": 35
+        },
+        {
+          "name": "Pedro",
+          "position": "LW",
+          "nationality": "Spain",
+          "dateOfBirth": "1987-07-28",
+          "age": 38
+        }
+      ]
+    },
+    {
+      "name": "Atalanta BC",
+      "squad": [
+        {
+          "name": "Marco Carnesecchi",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "2000-07-01",
+          "age": 25
+        },
+        {
+          "name": "Matteo Ruggeri",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "2002-07-17",
+          "age": 23
+        },
+        {
+          "name": "Isak Hien",
+          "position": "CB",
+          "nationality": "Sweden",
+          "dateOfBirth": "1999-01-24",
+          "age": 26
+        },
+        {
+          "name": "Berat Djimsiti",
+          "position": "CB",
+          "nationality": "Albania",
+          "dateOfBirth": "1993-02-19",
+          "age": 32
+        },
+        {
+          "name": "Davide Zappacosta",
+          "position": "RB",
+          "nationality": "Italy",
+          "dateOfBirth": "1992-06-11",
+          "age": 33
+        },
+        {
+          "name": "Éderson",
+          "position": "CM",
+          "nationality": "Brazil",
+          "dateOfBirth": "1999-01-07",
+          "age": 26
+        },
+        {
+          "name": "Marten de Roon",
+          "position": "CM",
+          "nationality": "Netherlands",
+          "dateOfBirth": "1991-03-29",
+          "age": 34
+        },
+        {
+          "name": "Teun Koopmeiners",
+          "position": "CM",
+          "nationality": "Netherlands",
+          "dateOfBirth": "1998-02-28",
+          "age": 27
+        },
+        {
+          "name": "Ademola Lookman",
+          "position": "LW",
+          "nationality": "Nigeria",
+          "dateOfBirth": "1997-10-20",
+          "age": 27
+        },
+        {
+          "name": "Mateo Retegui",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-04-29",
+          "age": 26
+        },
+        {
+          "name": "Charles De Ketelaere",
+          "position": "CAM",
+          "nationality": "Belgium",
+          "dateOfBirth": "2001-03-10",
+          "age": 24
+        }
+      ]
+    },
+    {
+      "name": "Fiorentina",
+      "squad": [
+        {
+          "name": "David de Gea",
+          "position": "GK",
+          "nationality": "Spain",
+          "dateOfBirth": "1990-11-07",
+          "age": 34
+        },
+        {
+          "name": "Robin Gosens",
+          "position": "LB",
+          "nationality": "Germany",
+          "dateOfBirth": "1994-07-05",
+          "age": 31
+        },
+        {
+          "name": "Luca Ranieri",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-03-28",
+          "age": 26
+        },
+        {
+          "name": "Pietro Comuzzo",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "2005-02-08",
+          "age": 20
+        },
+        {
+          "name": "Dodô",
+          "position": "RB",
+          "nationality": "Brazil",
+          "dateOfBirth": "1998-11-19",
+          "age": 26
+        },
+        {
+          "name": "Yacine Adli",
+          "position": "CM",
+          "nationality": "France",
+          "dateOfBirth": "2000-07-29",
+          "age": 25
+        },
+        {
+          "name": "Danilo Cataldi",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "1994-08-06",
+          "age": 31
+        },
+        {
+          "name": "Lucas Beltrán",
+          "position": "CAM",
+          "nationality": "Argentina",
+          "dateOfBirth": "2001-06-29",
+          "age": 24
+        },
+        {
+          "name": "Andrea Colpani",
+          "position": "RW",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-03-08",
+          "age": 26
+        },
+        {
+          "name": "Moise Kean",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "2000-02-28",
+          "age": 25
+        },
+        {
+          "name": "Riccardo Sottil",
+          "position": "LW",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-06-03",
+          "age": 26
+        }
+      ]
+    },
+    {
+      "name": "Bologna FC",
+      "squad": [
+        {
+          "name": "Łukasz Skorupski",
+          "position": "GK",
+          "nationality": "Poland",
+          "dateOfBirth": "1991-05-05",
+          "age": 34
+        },
+        {
+          "name": "Juan Miranda",
+          "position": "LB",
+          "nationality": "Spain",
+          "dateOfBirth": "2000-01-19",
+          "age": 25
+        },
+        {
+          "name": "Jhon Lucumí",
+          "position": "CB",
+          "nationality": "Colombia",
+          "dateOfBirth": "1998-06-26",
+          "age": 27
+        },
+        {
+          "name": "Sam Beukema",
+          "position": "CB",
+          "nationality": "Netherlands",
+          "dateOfBirth": "1998-11-20",
+          "age": 26
+        },
+        {
+          "name": "Lorenzo De Silvestri",
+          "position": "RB",
+          "nationality": "Italy",
+          "dateOfBirth": "1988-05-23",
+          "age": 37
+        },
+        {
+          "name": "Remo Freuler",
+          "position": "CM",
+          "nationality": "Switzerland",
+          "dateOfBirth": "1992-04-15",
+          "age": 33
+        },
+        {
+          "name": "Lewis Ferguson",
+          "position": "CM",
+          "nationality": "Scotland",
+          "dateOfBirth": "1999-07-24",
+          "age": 26
+        },
+        {
+          "name": "Nikola Moro",
+          "position": "CM",
+          "nationality": "Croatia",
+          "dateOfBirth": "1998-01-10",
+          "age": 27
+        },
+        {
+          "name": "Riccardo Orsolini",
+          "position": "RW",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-01-24",
+          "age": 28
+        },
+        {
+          "name": "Santiago Castro",
+          "position": "ST",
+          "nationality": "Argentina",
+          "dateOfBirth": "2004-07-29",
+          "age": 21
+        },
+        {
+          "name": "Dan Ndoye",
+          "position": "LW",
+          "nationality": "Switzerland",
+          "dateOfBirth": "2000-10-25",
+          "age": 24
+        }
+      ]
+    },
+    {
+      "name": "Torino FC",
+      "squad": [
+        {
+          "name": "Vanja Milinković-Savić",
+          "position": "GK",
+          "nationality": "Serbia",
+          "dateOfBirth": "1997-02-20",
+          "age": 28
+        },
+        {
+          "name": "Mergim Vojvoda",
+          "position": "LB",
+          "nationality": "Kosovo",
+          "dateOfBirth": "1995-02-01",
+          "age": 30
+        },
+        {
+          "name": "Saúl Coco",
+          "position": "CB",
+          "nationality": "Equatorial Guinea",
+          "dateOfBirth": "1999-04-09",
+          "age": 26
+        },
+        {
+          "name": "Alessandro Buongiorno",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-06-06",
+          "age": 26
+        },
+        {
+          "name": "Valentino Lazaro",
+          "position": "RB",
+          "nationality": "Austria",
+          "dateOfBirth": "1996-03-24",
+          "age": 29
+        },
+        {
+          "name": "Samuele Ricci",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "2001-08-21",
+          "age": 23
+        },
+        {
+          "name": "Ivan Ilić",
+          "position": "CM",
+          "nationality": "Serbia",
+          "dateOfBirth": "2001-03-17",
+          "age": 24
+        },
+        {
+          "name": "Karol Linetty",
+          "position": "CM",
+          "nationality": "Poland",
+          "dateOfBirth": "1995-02-02",
+          "age": 30
+        },
+        {
+          "name": "Yann Karamoh",
+          "position": "RW",
+          "nationality": "France",
+          "dateOfBirth": "1998-07-08",
+          "age": 27
+        },
+        {
+          "name": "Antonio Sanabria",
+          "position": "ST",
+          "nationality": "Paraguay",
+          "dateOfBirth": "1996-03-04",
+          "age": 29
+        },
+        {
+          "name": "Ché Adams",
+          "position": "ST",
+          "nationality": "Scotland",
+          "dateOfBirth": "1996-07-13",
+          "age": 29
+        }
+      ]
+    },
+    {
+      "name": "Udinese",
+      "squad": [
+        {
+          "name": "Maduka Okoye",
+          "position": "GK",
+          "nationality": "Nigeria",
+          "dateOfBirth": "1999-08-28",
+          "age": 25
+        },
+        {
+          "name": "Hassane Kamara",
+          "position": "LB",
+          "nationality": "France",
+          "dateOfBirth": "1994-03-05",
+          "age": 31
+        },
+        {
+          "name": "Jaka Bijol",
+          "position": "CB",
+          "nationality": "Slovenia",
+          "dateOfBirth": "1999-02-05",
+          "age": 26
+        },
+        {
+          "name": "Lautaro Giannetti",
+          "position": "CB",
+          "nationality": "Argentina",
+          "dateOfBirth": "1994-04-24",
+          "age": 31
+        },
+        {
+          "name": "Kingsley Ehizibue",
+          "position": "RB",
+          "nationality": "Nigeria",
+          "dateOfBirth": "1995-05-25",
+          "age": 30
+        },
+        {
+          "name": "Jesper Karlström",
+          "position": "CM",
+          "nationality": "Sweden",
+          "dateOfBirth": "1998-06-08",
+          "age": 27
+        },
+        {
+          "name": "Sandi Lovric",
+          "position": "CM",
+          "nationality": "Slovenia",
+          "dateOfBirth": "1998-04-07",
+          "age": 27
+        },
+        {
+          "name": "Martin Payero",
+          "position": "CM",
+          "nationality": "Argentina",
+          "dateOfBirth": "1998-07-11",
+          "age": 27
+        },
+        {
+          "name": "Florian Thauvin",
+          "position": "RW",
+          "nationality": "France",
+          "dateOfBirth": "1993-01-26",
+          "age": 32
+        },
+        {
+          "name": "Lorenzo Lucca",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "2000-09-10",
+          "age": 24
+        },
+        {
+          "name": "Keinan Davis",
+          "position": "ST",
+          "nationality": "England",
+          "dateOfBirth": "1998-02-13",
+          "age": 27
+        }
+      ]
+    },
+    {
+      "name": "Parma FC",
+      "squad": [
+        {
+          "name": "Zion Suzuki",
+          "position": "GK",
+          "nationality": "Japan",
+          "dateOfBirth": "2002-08-21",
+          "age": 22
+        },
+        {
+          "name": "Emanuele Valeri",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "1994-09-18",
+          "age": 30
+        },
+        {
+          "name": "Botond Balogh",
+          "position": "CB",
+          "nationality": "Hungary",
+          "dateOfBirth": "1999-01-18",
+          "age": 26
+        },
+        {
+          "name": "Alessandro Circati",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "2003-05-17",
+          "age": 22
+        },
+        {
+          "name": "Woyo Coulibaly",
+          "position": "RB",
+          "nationality": "Mali",
+          "dateOfBirth": "2004-01-15",
+          "age": 21
+        },
+        {
+          "name": "Hernani",
+          "position": "CM",
+          "nationality": "Brazil",
+          "dateOfBirth": "1994-03-27",
+          "age": 31
+        },
+        {
+          "name": "Mandela Keita",
+          "position": "CM",
+          "nationality": "Belgium",
+          "dateOfBirth": "2000-01-13",
+          "age": 25
+        },
+        {
+          "name": "Simon Sohm",
+          "position": "CM",
+          "nationality": "Switzerland",
+          "dateOfBirth": "1999-03-11",
+          "age": 26
+        },
+        {
+          "name": "Dennis Man",
+          "position": "RW",
+          "nationality": "Romania",
+          "dateOfBirth": "1998-08-08",
+          "age": 27
+        },
+        {
+          "name": "Ange-Yoan Bonny",
+          "position": "ST",
+          "nationality": "France",
+          "dateOfBirth": "2003-01-05",
+          "age": 22
+        },
+        {
+          "name": "Valentin Mihaila",
+          "position": "LW",
+          "nationality": "Romania",
+          "dateOfBirth": "2000-02-02",
+          "age": 25
+        }
+      ]
+    },
+    {
+      "name": "Genoa CFC",
+      "squad": [
+        {
+          "name": "Pierluigi Gollini",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1995-03-18",
+          "age": 30
+        },
+        {
+          "name": "Aaron Martin",
+          "position": "LB",
+          "nationality": "Spain",
+          "dateOfBirth": "1997-04-08",
+          "age": 28
+        },
+        {
+          "name": "Johan Vásquez",
+          "position": "CB",
+          "nationality": "Mexico",
+          "dateOfBirth": "1998-10-22",
+          "age": 26
+        },
+        {
+          "name": "Alessandro Vogliacco",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1998-05-07",
+          "age": 27
+        },
+        {
+          "name": "Stefano Sabelli",
+          "position": "RB",
+          "nationality": "Italy",
+          "dateOfBirth": "1993-01-31",
+          "age": 32
+        },
+        {
+          "name": "Morten Frendrup",
+          "position": "CM",
+          "nationality": "Denmark",
+          "dateOfBirth": "2001-04-07",
+          "age": 24
+        },
+        {
+          "name": "Milan Badelj",
+          "position": "CM",
+          "nationality": "Croatia",
+          "dateOfBirth": "1989-02-25",
+          "age": 36
+        },
+        {
+          "name": "Kevin Strootman",
+          "position": "CM",
+          "nationality": "Netherlands",
+          "dateOfBirth": "1990-02-13",
+          "age": 35
+        },
+        {
+          "name": "Albert Gudmundsson",
+          "position": "CAM",
+          "nationality": "Iceland",
+          "dateOfBirth": "1997-06-15",
+          "age": 28
+        },
+        {
+          "name": "Andrea Pinamonti",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-05-19",
+          "age": 26
+        },
+        {
+          "name": "Vitinha",
+          "position": "LW",
+          "nationality": "Portugal",
+          "dateOfBirth": "2000-02-13",
+          "age": 25
+        }
+      ]
+    },
+    {
+      "name": "Empoli FC",
+      "squad": [
+        {
+          "name": "Devis Vásquez",
+          "position": "GK",
+          "nationality": "Colombia",
+          "dateOfBirth": "1998-05-15",
+          "age": 27
+        },
+        {
+          "name": "Giuseppe Pezzella",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-11-29",
+          "age": 27
+        },
+        {
+          "name": "Ardian Ismajli",
+          "position": "CB",
+          "nationality": "Albania",
+          "dateOfBirth": "1996-02-28",
+          "age": 29
+        },
+        {
+          "name": "Sebastiano Luperto",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-09-06",
+          "age": 28
+        },
+        {
+          "name": "Emmanuel Gyasi",
+          "position": "RB",
+          "nationality": "Ghana",
+          "dateOfBirth": "1994-01-11",
+          "age": 31
+        },
+        {
+          "name": "Youssef Maleh",
+          "position": "CM",
+          "nationality": "Morocco",
+          "dateOfBirth": "1998-09-28",
+          "age": 26
+        },
+        {
+          "name": "Alberto Grassi",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "1995-03-07",
+          "age": 30
+        },
+        {
+          "name": "Faustino Anjorin",
+          "position": "CM",
+          "nationality": "England",
+          "dateOfBirth": "2001-11-20",
+          "age": 23
+        },
+        {
+          "name": "Liam Henderson",
+          "position": "CM",
+          "nationality": "Scotland",
+          "dateOfBirth": "1996-04-25",
+          "age": 29
+        },
+        {
+          "name": "Pietro Pellegri",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "2001-03-15",
+          "age": 24
+        },
+        {
+          "name": "Lorenzo Colombo",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "2002-03-07",
+          "age": 23
+        }
+      ]
+    },
+    {
+      "name": "Hellas Verona",
+      "squad": [
+        {
+          "name": "Lorenzo Montipò",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-01-22",
+          "age": 29
+        },
+        {
+          "name": "Darko Lazović",
+          "position": "LB",
+          "nationality": "Serbia",
+          "dateOfBirth": "1990-09-15",
+          "age": 34
+        },
+        {
+          "name": "Pawel Dawidowicz",
+          "position": "CB",
+          "nationality": "Poland",
+          "dateOfBirth": "1995-05-20",
+          "age": 30
+        },
+        {
+          "name": "Diego Coppola",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "2001-04-15",
+          "age": 24
+        },
+        {
+          "name": "Jackson Tchatchoua",
+          "position": "RB",
+          "nationality": "Belgium",
+          "dateOfBirth": "2001-09-09",
+          "age": 23
+        },
+        {
+          "name": "Ondrej Duda",
+          "position": "CM",
+          "nationality": "Slovakia",
+          "dateOfBirth": "1994-12-05",
+          "age": 30
+        },
+        {
+          "name": "Reda Belahyane",
+          "position": "CM",
+          "nationality": "Morocco",
+          "dateOfBirth": "2004-06-10",
+          "age": 21
+        },
+        {
+          "name": "Tomáš Suslov",
+          "position": "CM",
+          "nationality": "Slovakia",
+          "dateOfBirth": "2002-06-07",
+          "age": 23
+        },
+        {
+          "name": "Dailon Livramento",
+          "position": "RW",
+          "nationality": "Cape Verde",
+          "dateOfBirth": "2000-02-29",
+          "age": 25
+        },
+        {
+          "name": "Casper Tengstedt",
+          "position": "ST",
+          "nationality": "Denmark",
+          "dateOfBirth": "2000-07-14",
+          "age": 25
+        },
+        {
+          "name": "Grigoris Kastanos",
+          "position": "CAM",
+          "nationality": "Cyprus",
+          "dateOfBirth": "1998-01-30",
+          "age": 27
+        }
+      ]
+    },
+    {
+      "name": "Cagliari Calcio",
+      "squad": [
+        {
+          "name": "Simone Scuffet",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-05-31",
+          "age": 29
+        },
+        {
+          "name": "Tommaso Augello",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "1994-09-26",
+          "age": 30
+        },
+        {
+          "name": "Sebastiano Luperto",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-09-06",
+          "age": 28
+        },
+        {
+          "name": "Yerry Mina",
+          "position": "CB",
+          "nationality": "Colombia",
+          "dateOfBirth": "1994-09-23",
+          "age": 30
+        },
+        {
+          "name": "Gabriele Zappa",
+          "position": "RB",
+          "nationality": "Italy",
+          "dateOfBirth": "1999-06-13",
+          "age": 26
+        },
+        {
+          "name": "Razvan Marin",
+          "position": "CM",
+          "nationality": "Romania",
+          "dateOfBirth": "1996-05-23",
+          "age": 29
+        },
+        {
+          "name": "Antoine Makoumbou",
+          "position": "CM",
+          "nationality": "France",
+          "dateOfBirth": "1998-02-24",
+          "age": 27
+        },
+        {
+          "name": "Matteo Prati",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "2000-08-19",
+          "age": 24
+        },
+        {
+          "name": "Zito Luvumbo",
+          "position": "RW",
+          "nationality": "Angola",
+          "dateOfBirth": "2002-07-23",
+          "age": 23
+        },
+        {
+          "name": "Roberto Piccoli",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "2001-07-27",
+          "age": 24
+        },
+        {
+          "name": "Gianluca Gaetano",
+          "position": "CAM",
+          "nationality": "Italy",
+          "dateOfBirth": "2000-05-05",
+          "age": 25
+        }
+      ]
+    },
+    {
+      "name": "Como 1907",
+      "squad": [
+        {
+          "name": "Emil Audero",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-01-18",
+          "age": 28
+        },
+        {
+          "name": "Alberto Moreno",
+          "position": "LB",
+          "nationality": "Spain",
+          "dateOfBirth": "1992-07-05",
+          "age": 33
+        },
+        {
+          "name": "Marc Kempf",
+          "position": "CB",
+          "nationality": "Germany",
+          "dateOfBirth": "1995-01-28",
+          "age": 30
+        },
+        {
+          "name": "Federico Barba",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1993-10-05",
+          "age": 31
+        },
+        {
+          "name": "Ignace Van Der Brempt",
+          "position": "RB",
+          "nationality": "Belgium",
+          "dateOfBirth": "2002-02-15",
+          "age": 23
+        },
+        {
+          "name": "Nico Paz",
+          "position": "CM",
+          "nationality": "Argentina",
+          "dateOfBirth": "2004-09-19",
+          "age": 20
+        },
+        {
+          "name": "Sergi Roberto",
+          "position": "CM",
+          "nationality": "Spain",
+          "dateOfBirth": "1992-02-07",
+          "age": 33
+        },
+        {
+          "name": "Yannik Engelhardt",
+          "position": "CM",
+          "nationality": "Germany",
+          "dateOfBirth": "2001-09-21",
+          "age": 23
+        },
+        {
+          "name": "Gabriel Strefezza",
+          "position": "RW",
+          "nationality": "Brazil",
+          "dateOfBirth": "1997-01-24",
+          "age": 28
+        },
+        {
+          "name": "Patrick Cutrone",
+          "position": "ST",
+          "nationality": "Italy",
+          "dateOfBirth": "1998-01-03",
+          "age": 27
+        },
+        {
+          "name": "Alieu Fadera",
+          "position": "LW",
+          "nationality": "Gambia",
+          "dateOfBirth": "2001-12-31",
+          "age": 23
+        }
+      ]
+    },
+    {
+      "name": "Lecce",
+      "squad": [
+        {
+          "name": "Wladimiro Falcone",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1995-06-04",
+          "age": 30
+        },
+        {
+          "name": "Antonino Gallo",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "1998-02-21",
+          "age": 27
+        },
+        {
+          "name": "Kialonda Gaspar",
+          "position": "CB",
+          "nationality": "Angola",
+          "dateOfBirth": "1997-01-05",
+          "age": 28
+        },
+        {
+          "name": "Federico Baschirotto",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "1996-02-08",
+          "age": 29
+        },
+        {
+          "name": "Valentin Gendrey",
+          "position": "RB",
+          "nationality": "France",
+          "dateOfBirth": "2000-01-07",
+          "age": 25
+        },
+        {
+          "name": "Ylber Ramadani",
+          "position": "CM",
+          "nationality": "Albania",
+          "dateOfBirth": "1996-05-21",
+          "age": 29
+        },
+        {
+          "name": "Hamza Rafia",
+          "position": "CM",
+          "nationality": "Tunisia",
+          "dateOfBirth": "1999-01-12",
+          "age": 26
+        },
+        {
+          "name": "Lassana Coulibaly",
+          "position": "CM",
+          "nationality": "Mali",
+          "dateOfBirth": "1996-01-07",
+          "age": 29
+        },
+        {
+          "name": "Lameck Banda",
+          "position": "LW",
+          "nationality": "Zambia",
+          "dateOfBirth": "2001-12-29",
+          "age": 23
+        },
+        {
+          "name": "Nikola Krstović",
+          "position": "ST",
+          "nationality": "Montenegro",
+          "dateOfBirth": "2000-04-05",
+          "age": 25
+        },
+        {
+          "name": "Santiago Pierotti",
+          "position": "RW",
+          "nationality": "Argentina",
+          "dateOfBirth": "2001-01-15",
+          "age": 24
+        }
+      ]
+    },
+    {
+      "name": "Venezia FC",
+      "squad": [
+        {
+          "name": "Filip Stanković",
+          "position": "GK",
+          "nationality": "Serbia",
+          "dateOfBirth": "2002-10-25",
+          "age": 22
+        },
+        {
+          "name": "Ridgeciano Haps",
+          "position": "LB",
+          "nationality": "Suriname",
+          "dateOfBirth": "1993-06-12",
+          "age": 32
+        },
+        {
+          "name": "Jay Idzes",
+          "position": "CB",
+          "nationality": "Indonesia",
+          "dateOfBirth": "2000-05-10",
+          "age": 25
+        },
+        {
+          "name": "Michael Svoboda",
+          "position": "CB",
+          "nationality": "Austria",
+          "dateOfBirth": "1998-05-17",
+          "age": 27
+        },
+        {
+          "name": "Antonio Candela",
+          "position": "RB",
+          "nationality": "France",
+          "dateOfBirth": "1998-09-07",
+          "age": 26
+        },
+        {
+          "name": "Hans Nicolussi Caviglia",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "2000-01-24",
+          "age": 25
+        },
+        {
+          "name": "Alfred Duncan",
+          "position": "CM",
+          "nationality": "Ghana",
+          "dateOfBirth": "1993-03-10",
+          "age": 32
+        },
+        {
+          "name": "Mikael Ellertsson",
+          "position": "CM",
+          "nationality": "Iceland",
+          "dateOfBirth": "1999-07-15",
+          "age": 26
+        },
+        {
+          "name": "Gaetano Oristanio",
+          "position": "RW",
+          "nationality": "Italy",
+          "dateOfBirth": "2002-11-24",
+          "age": 22
+        },
+        {
+          "name": "Joel Pohjanpalo",
+          "position": "ST",
+          "nationality": "Finland",
+          "dateOfBirth": "1994-09-13",
+          "age": 30
+        },
+        {
+          "name": "Francesco Zampano",
+          "position": "LW",
+          "nationality": "Italy",
+          "dateOfBirth": "1993-09-27",
+          "age": 31
+        }
+      ]
+    },
+    {
+      "name": "AC Monza",
+      "squad": [
+        {
+          "name": "Michele Di Gregorio",
+          "position": "GK",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-07-18",
+          "age": 28
+        },
+        {
+          "name": "Armando Izzo",
+          "position": "LB",
+          "nationality": "Italy",
+          "dateOfBirth": "1992-03-02",
+          "age": 33
+        },
+        {
+          "name": "Pablo Marí",
+          "position": "CB",
+          "nationality": "Spain",
+          "dateOfBirth": "1993-08-31",
+          "age": 31
+        },
+        {
+          "name": "Andrea Carboni",
+          "position": "CB",
+          "nationality": "Italy",
+          "dateOfBirth": "2001-08-21",
+          "age": 23
+        },
+        {
+          "name": "Pedro Pereira",
+          "position": "RB",
+          "nationality": "Portugal",
+          "dateOfBirth": "1998-02-15",
+          "age": 27
+        },
+        {
+          "name": "Warren Bondo",
+          "position": "CM",
+          "nationality": "France",
+          "dateOfBirth": "2003-10-06",
+          "age": 21
+        },
+        {
+          "name": "Matteo Pessina",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "1997-04-21",
+          "age": 28
+        },
+        {
+          "name": "Alessandro Bianco",
+          "position": "CM",
+          "nationality": "Italy",
+          "dateOfBirth": "2002-02-28",
+          "age": 23
+        },
+        {
+          "name": "Dany Mota",
+          "position": "RW",
+          "nationality": "Portugal",
+          "dateOfBirth": "1998-10-11",
+          "age": 26
+        },
+        {
+          "name": "Milan Djuric",
+          "position": "ST",
+          "nationality": "Bosnia and Herzegovina",
+          "dateOfBirth": "1990-01-01",
+          "age": 35
+        },
+        {
+          "name": "Giorgos Kyriakopoulos",
+          "position": "LW",
+          "nationality": "Greece",
+          "dateOfBirth": "1996-02-05",
+          "age": 29
+        }
+      ]
+    }
+  ]
+}

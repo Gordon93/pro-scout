@@ -360,7 +360,11 @@ const UserPanel = () => {
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <Button variant="ghost" onClick={() => navigate("/about")}>
+              <Button
+                variant="ghost"
+                onClick={() => navigate("/about")}
+                className="text-blue-900 hover:text-blue-800 hover:bg-blue-50"
+              >
                 About
               </Button>
               <Button variant="outline" onClick={handleSignOut}>
