@@ -2,7 +2,7 @@
 export interface Player {
   id: number;
   name: string;
-  age: number;
+  birthDate: string;
   position: string;
   club: string;
   league: string;
@@ -16,5 +16,5 @@ export interface Player {
 }
 // add players here
 export const playerData: Player[] = [
-  
+
 ];
