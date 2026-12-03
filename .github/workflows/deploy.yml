@@ -1,9 +1,10 @@
 # Publishes the site to GitHub Pages (the gh-pages branch) every time main changes,
 # so you don't need your Mac on to deploy. Does the same job as `npm run deploy`.
 #
-# Needs two repository secrets (Settings → Secrets and variables → Actions):
-#   VITE_SUPABASE_URL       your Supabase project URL
-#   VITE_SUPABASE_ANON_KEY  your Supabase anon (public) key
+# Supabase settings: uses the repository secrets VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+# (Settings → Secrets and variables → Actions) when they are set. Otherwise it falls back to
+# the project URL and anon key below, which are public: they are already in the published
+# site's JavaScript. Never put the service_role key here.
 #
 # You can also run it by hand: Actions tab → "Deploy to GitHub Pages" → Run workflow.
 
@@ -25,16 +26,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://totegtypobhllztfuyit.supabase.co' }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvdGVndHlwb2JobGx6dGZ1eWl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTE5NDE1MTYsImV4cCI6MjA2NzUxNzUxNn0.gkIjhso4vH8IvgOiJX23cCsBfxmVFzrpyWmM15Y2hcQ' }}
     steps:
-      - name: Check Supabase secrets are set
-        run: |
-          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
-            echo "::error::Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY under Settings → Secrets and variables → Actions, then re-run. The live site was not changed."
-            exit 1
-          fi
-
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
