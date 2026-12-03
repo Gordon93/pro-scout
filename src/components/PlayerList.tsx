@@ -27,7 +27,7 @@ const POSITION_GRADIENTS: Record<string, string> = {
   Goalkeeper: 'from-green-400 to-emerald-500',
 };
 
-function getGradient(position?: string) {
+export function getGradient(position?: string) {
   if (!position) return 'from-gray-400 to-gray-600';
   for (const key of Object.keys(POSITION_GRADIENTS)) {
     if (position.toLowerCase().includes(key.toLowerCase())) {
@@ -38,7 +38,7 @@ function getGradient(position?: string) {
 }
 
 // Age is always worked out from birth_date, so it is never out of date. No birthdate: no age shown.
-function currentAge(player: Player): number | undefined {
+export function currentAge(player: Player): number | undefined {
   if (!player.birth_date) return undefined;
   const b = new Date(player.birth_date);
   const now = new Date();
@@ -55,7 +55,7 @@ const POSITION_LABELS: Record<string, string> = {
   Defence: 'Defender',
 };
 
-function displayPosition(position?: string) {
+export function displayPosition(position?: string) {
   if (!position || position === 'null') return '—';
   return POSITION_LABELS[position] ?? position;
 }
@@ -63,9 +63,13 @@ function displayPosition(position?: string) {
 interface PlayerCardProps {
   player: Player;
   index: number;
+  selected: boolean;
+  // True when two other players are already picked, so this one can't be added.
+  compareDisabled: boolean;
+  onToggleCompare: (player: Player) => void;
 }
 
-const PlayerCard: React.FC<PlayerCardProps> = ({ player, index }) => {
+const PlayerCard: React.FC<PlayerCardProps> = ({ player, selected, compareDisabled, onToggleCompare }) => {
   const gradient = getGradient(player.position);
   // Real shirt number when known; otherwise no badge (it used to show the database row number).
   const jerseyNum = player.shirt_number ?? player.jerseyNumber ?? null;
@@ -73,7 +77,11 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ player, index }) => {
   const crest = player.team_crest ?? undefined;
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden">
+    <div
+      className={`bg-white rounded-xl shadow-md overflow-hidden transition ${
+        selected ? 'ring-4 ring-blue-500' : ''
+      }`}
+    >
       {/* Card top: gradient + image */}
       <div className={`relative bg-gradient-to-br ${gradient} h-48 flex items-end justify-center`}>
         {jerseyNum != null && (
@@ -130,12 +138,28 @@ const PlayerCard: React.FC<PlayerCardProps> = ({ player, index }) => {
 
         {/* Stats bars */}
         {player.goals != null && player.assists != null && player.overallRating != null && (
-          <div className="space-y-1">
+          <div className="space-y-1 mb-4">
             <StatBar label="Goals" value={player.goals} max={50} color="bg-red-400" />
             <StatBar label="Assists" value={player.assists} max={50} color="bg-blue-400" />
             <StatBar label="Rating" value={player.overallRating} max={100} color="bg-green-400" />
           </div>
         )}
+
+        <button
+          type="button"
+          onClick={() => onToggleCompare(player)}
+          disabled={!selected && compareDisabled}
+          aria-pressed={selected}
+          className={`w-full rounded-lg py-2 text-sm font-semibold border transition ${
+            selected
+              ? 'bg-blue-600 border-blue-600 text-white'
+              : compareDisabled
+              ? 'bg-gray-50 border-gray-200 text-gray-400 cursor-not-allowed'
+              : 'bg-white border-blue-500 text-blue-600 hover:bg-blue-50'
+          }`}
+        >
+          {selected ? '✓ Selected to compare' : '⇄ Compare'}
+        </button>
       </div>
     </div>
   );
@@ -163,17 +187,28 @@ const StatBar: React.FC<StatBarProps> = ({ label, value, max, color }) => (
 
 interface Props {
   players: Player[];
+  selectedIds: Array<Player['id']>;
+  onToggleCompare: (player: Player) => void;
 }
 
-const PlayerList: React.FC<Props> = ({ players }) => {
+const PlayerList: React.FC<Props> = ({ players, selectedIds, onToggleCompare }) => {
   if (!players || players.length === 0) {
     return <p className="text-gray-600">No players to display.</p>;
   }
 
+  const full = selectedIds.length >= 2;
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {players.map((player, index) => (
-        <PlayerCard key={player.id ?? index} player={player} index={index} />
+        <PlayerCard
+          key={player.id ?? index}
+          player={player}
+          index={index}
+          selected={selectedIds.includes(player.id)}
+          compareDisabled={full}
+          onToggleCompare={onToggleCompare}
+        />
       ))}
     </div>
   );
