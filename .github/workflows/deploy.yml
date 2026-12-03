@@ -1,0 +1,52 @@
+# Publishes the site to GitHub Pages (the gh-pages branch) every time main changes,
+# so you don't need your Mac on to deploy. Does the same job as `npm run deploy`.
+#
+# Supabase settings: uses the repository secrets VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+# (Settings → Secrets and variables → Actions) when they are set. Otherwise it falls back to
+# the project URL and anon key below, which are public: they are already in the published
+# site's JavaScript. Never put the service_role key here.
+#
+# You can also run it by hand: Actions tab → "Deploy to GitHub Pages" → Run workflow.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-gh-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://totegtypobhllztfuyit.supabase.co' }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvdGVndHlwb2JobGx6dGZ1eWl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTE5NDE1MTYsImV4cCI6MjA2NzUxNzUxNn0.gkIjhso4vH8IvgOiJX23cCsBfxmVFzrpyWmM15Y2hcQ' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Serve unknown paths with the app
+        run: cp dist/index.html dist/404.html
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: Deploy Pro Scout site from ${{ github.sha }}
